@@ -1,24 +1,36 @@
-This is free and unencumbered software released into the public domain.
+Personal and Non-Commercial Use License v1.0
+个人及非商业使用许可证 v1.0
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+Copyright (c) 2026-2027 BoXueDuoCai
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+特此授予任何个人或组织免费获取、使用、复制、修改和分发本软件及其副本的权利，
+但仅限于非商业目的，且须遵守以下条件：
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+1. 允许的非商业用途：
+   仅限于个人学习、自学、学术研究、教学、技术评估、业余爱好项目，
+   或任何不以直接/间接获取商业利益或金钱报酬为目的的用途。
 
-For more information, please refer to <https://unlicense.org>
+2. 禁止的商业用途（需另行授权）：
+   未经版权所有者事先书面授权，严禁将本软件及其衍生作品用于任何商业用途。
+   商业用途包括但不限于：
+   - 将本软件作为产品或付费服务的一部分进行销售、租赁或分发；
+   - 在商业公司、机构内部用于生产、运营或创造商业价值；
+   - 提供基于本软件的付费技术支持、咨询或外包服务；
+   - 任何直接或间接获取经济收益或商业优势的行为。
+
+3. 分发条件：
+   分发本软件或衍生作品时，必须保留本许可证文件及原始版权声明，
+   并明确标明对原软件所做的修改。
+   被许可方不得将本软件再许可为其他商业或开源许可证。
+
+4. 商业授权：
+   如需商业使用，必须事先联系版权所有者获取书面商业授权。
+   商业授权联系方式：请在issues页面留下邮箱
+
+5. 免责声明：
+   本软件按“原样”提供，不附带任何明示或暗示的担保，包括但不限于
+   适销性、特定用途适用性及不侵权担保。因使用本软件产生的任何责任或损失，
+   作者概不承担。
+
+6. 终止：
+   违反本许可证任何条款的，其在本许可证下享有的权利自动终止。
