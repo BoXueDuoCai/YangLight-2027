@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>羊光2027 · 把2026照亮，向羊年出发</title>
+<meta name="description" content="羊光2027跨年倒计时：2026年12月31日跨年夜，放烟花、写羊愿、领羊签、生成年度关键词与祝福卡，一起迎接2027丁未羊年。">
+<meta name="theme-color" content="#0b1a3a">
+<meta property="og:title" content="羊光2027 · 把2026照亮，向羊年出发">
+<meta property="og:description" content="跨年倒计时 + 羊愿墙 + 烟花 + 羊年签 + 祝福卡。2026年12月31日，一起跨进2027。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a3a'/%3E%3Cpath d='M32 34C32 16 12 12 9 27C6 40 22 46 27 36C30 29 20 24 16 29' fill='none' stroke='%23e9b949' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M32 34C32 16 52 12 55 27C58 40 42 46 37 36C34 29 44 24 48 29' fill='none' stroke='%23e9b949' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='40' r='6' fill='%23c8102e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --red:#c8102e;--red-deep:#9e0b22;--gold:#e9b949;--gold-soft:#f3d27a;--cream:#fff6e3;--navy:#0b1a3a;--navy-2:#132552;
+  --ink:#f6efe0;--muted:#b8b3d3;
+  --bg:#070d22;--bar-a:rgba(7,13,34,.9);--bar-b:rgba(7,13,34,0);--bar-bg:rgba(7,13,34,.86);--panel-a:rgba(19,37,82,.74);--panel-b:rgba(11,26,58,.74);--panel-solid:#0f1c3f;
+  --field-bg:rgba(7,13,34,.5);--card-bg:rgba(255,246,227,.06);--card-line:rgba(255,246,227,.12);--card-line-strong:rgba(255,246,227,.4);--btn-red-a:#d8203f;--btn-red-b:#a30d26;--btn-red-ink:#fff3d6;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC","Noto Sans SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+html[data-theme="day"]{
+  --bg:#b3122b;--bar-a:rgba(112,7,23,.94);--bar-b:rgba(112,7,23,0);--bar-bg:rgba(112,7,23,.9);--panel-a:rgba(150,12,30,.8);--panel-b:rgba(112,7,23,.82);--panel-solid:#6e0717;
+  --field-bg:rgba(88,5,18,.45);--card-bg:rgba(255,236,210,.1);--card-line:rgba(255,236,210,.22);--card-line-strong:rgba(255,236,210,.5);--muted:#f1c7b6;--btn-red-a:#fff6e3;--btn-red-b:#f0d3a8;--btn-red-ink:#9e0b22;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body.fw-mode #sky{pointer-events:auto;cursor:crosshair}
+body.fw-mode main,body.fw-mode footer,body.fw-mode .topbar,body.fw-mode .dock{opacity:0;pointer-events:none}
+main,footer,.topbar,.dock{transition:opacity .35s}
+main{position:relative;z-index:1}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(12px,3vw,32px);background:linear-gradient(to bottom,var(--bar-a),var(--bar-b));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.04em}
+.brand svg{width:34px;height:34px}
+.brand em{font-style:normal;color:var(--gold)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:999px;opacity:.85;transition:.2s}
+.nav a:hover{opacity:1;background:rgba(233,185,73,.15);color:var(--gold-soft)}
+.icon-btn{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(233,185,73,.4);background:var(--card-bg);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;line-height:1;color:var(--gold-soft);white-space:nowrap}
+@media(max-width:960px){.nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 16px 150px;cursor:crosshair}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;border:1px solid rgba(233,185,73,.45);background:rgba(233,185,73,.1);color:var(--gold-soft);font-size:14px;letter-spacing:.12em}
+.eyebrow b{color:var(--cream);font-weight:700}
+.hero-title{font-family:var(--serif);font-weight:900;font-size:clamp(60px,13vw,140px);line-height:1.02;margin:18px 0 6px;color:var(--cream);text-shadow:0 0 40px rgba(233,185,73,.35);letter-spacing:.02em}
+.hero-title em{font-style:normal;color:var(--gold)}
+.hero-sub{font-size:clamp(15px,2.2vw,20px);color:var(--gold-soft);letter-spacing:.14em;margin:0 0 30px}
+.cd{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,1.4vw,16px)}
+.cd-unit{display:flex;flex-direction:column;align-items:center}
+.cd-num{font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(46px,11vw,124px);line-height:1;color:var(--cream);background:linear-gradient(180deg,rgba(233,185,73,.18),rgba(233,185,73,.04));border:1px solid rgba(233,185,73,.4);border-radius:14px;padding:.14em .16em;min-width:1.62em;box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.cd-num.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.07);color:#fff}100%{transform:scale(1)}}
+.cd-lab{margin-top:8px;font-size:13px;color:var(--muted);letter-spacing:.25em}
+.cd-sep{font-size:clamp(34px,8vw,96px);line-height:1.25;color:var(--gold);opacity:.65;font-weight:300;padding:.1em 0 0}
+.cd-caption{margin:14px 0 0;color:var(--muted);font-size:14px}
+.cd-sub{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;margin-top:20px;padding:10px 18px;border-radius:999px;background:rgba(233,185,73,.1);border:1px solid rgba(233,185,73,.32);font-size:15px;color:var(--gold-soft)}
+.cd-sub b{color:var(--cream);font-variant-numeric:tabular-nums}
+.year-progress{margin-top:14px;width:min(420px,86vw);font-size:13px;color:var(--muted)}
+.year-progress .bar{height:6px;border-radius:999px;background:var(--card-line);overflow:hidden;margin-top:6px}
+.year-progress .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.hero-hint{margin-top:16px;font-size:13px;color:var(--muted);opacity:.8}
+.hero.newyear .cd-num{color:var(--gold-soft)}
+.hero.newyear .cd-caption{color:var(--gold-soft)}
+.lantern{position:absolute;top:66px;width:54px;height:74px;pointer-events:none;transform-origin:50% -10px;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 8px 20px rgba(200,16,46,.45))}
+.lantern.l{left:clamp(12px,7vw,120px)}
+.lantern.r{right:clamp(12px,7vw,120px);animation-delay:-2.5s}
+.lantern.small{width:40px;height:56px;top:120px;animation-delay:-1.2s}
+.lantern.small.l{left:calc(clamp(12px,7vw,120px) + 64px)}
+.lantern.small.r{right:calc(clamp(12px,7vw,120px) + 64px);animation-delay:-3.6s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.lantern::before{content:"";position:absolute;left:50%;top:-14px;width:2px;height:16px;background:var(--gold);transform:translateX(-50%)}
+.lantern::after{content:"";position:absolute;left:50%;bottom:-16px;width:2px;height:18px;background:var(--gold);transform:translateX(-50%)}
+.lantern i{position:absolute;left:50%;top:0;width:30px;height:8px;transform:translateX(-50%);background:linear-gradient(180deg,#f3d27a,#b98422);border-radius:3px}
+.lantern b{position:absolute;left:2px;right:2px;top:7px;bottom:9px;border-radius:48% 48% 46% 46%;background:radial-gradient(ellipse at 50% 40%,#ef3b4e 0,#c8102e 55%,#8f0a20 100%);box-shadow:inset -6px 0 12px rgba(0,0,0,.25),inset 6px 0 12px rgba(0,0,0,.25)}
+.lantern b::before{content:"";position:absolute;inset:12% 14%;border-radius:50%;border:1px solid rgba(255,214,120,.45)}
+.lantern u{position:absolute;left:50%;bottom:5px;width:22px;height:6px;transform:translateX(-50%);background:linear-gradient(180deg,#f3d27a,#b98422);border-radius:3px}
+@media(max-width:640px){.lantern{display:none}}
+
+/* ---------- sections ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.panel{position:relative;margin:26px auto;padding:clamp(20px,4vw,40px);border-radius:22px;background:linear-gradient(180deg,var(--panel-a),var(--panel-b));border:1px solid rgba(233,185,73,.22);box-shadow:0 30px 80px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(600px 220px at 100% 0,rgba(233,185,73,.13),transparent 60%),radial-gradient(500px 200px at 0 100%,rgba(200,16,46,.12),transparent 60%);pointer-events:none}
+.panel>*{position:relative}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px;flex-wrap:wrap}
+.sec-no{font-family:var(--serif);color:var(--gold);font-size:14px;letter-spacing:.3em}
+.sec-head h2{font-family:var(--serif);font-size:clamp(26px,4vw,36px);margin:0;color:var(--cream);font-weight:900}
+.sec-desc{color:var(--muted);margin:0 0 22px;font-size:15px}
+
+/* buttons & forms */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;border:0;font-weight:700;font-size:16px;cursor:pointer;background:linear-gradient(180deg,#f3d27a,#e0a93a);color:#1b1206;box-shadow:0 8px 24px rgba(224,169,58,.3),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s;text-decoration:none;line-height:1.2}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:var(--card-bg);color:var(--gold-soft);border:1px solid rgba(233,185,73,.55);box-shadow:none}
+.btn.red{background:linear-gradient(180deg,var(--btn-red-a),var(--btn-red-b));color:var(--btn-red-ink);box-shadow:0 8px 24px rgba(200,16,46,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.sm{padding:8px 14px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+textarea,input[type=text]{width:100%;background:var(--field-bg);border:1px solid rgba(233,185,73,.3);border-radius:14px;padding:12px 14px;color:var(--cream);font-size:16px}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,185,73,.2)}
+textarea{resize:none;min-height:92px}
+textarea::placeholder,input::placeholder{color:rgba(184,179,211,.7)}
+.hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row input[type=text]{flex:1;min-width:140px}
+
+/* wish wall */
+.wish-grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:28px}
+@media(max-width:900px){.wish-grid{grid-template-columns:1fr}}
+.wish-form{padding:18px;border-radius:18px;background:var(--field-bg);border:1px solid rgba(233,185,73,.2)}
+.wish-form .row{margin-top:10px}
+.wall-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.wall-tools span{font-size:13px;color:var(--muted)}
+.wall-mode{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:8px 14px;border-radius:12px;font-size:13px;line-height:1.5;background:var(--card-bg);border:1px solid var(--card-line);color:var(--muted)}
+.wall-mode b{color:var(--cream)}
+.wall-mode i{flex:none;width:8px;height:8px;border-radius:50%;background:#6b6f8f}
+.wall-mode.on{color:var(--gold-soft);border-color:rgba(233,185,73,.4);background:rgba(233,185,73,.08)}
+.wall-mode.on i{background:#5ad28c;box-shadow:0 0 8px rgba(90,210,140,.8)}
+.wall{columns:2;column-gap:14px}
+@media(max-width:640px){.wall{columns:1}}
+.wcard{break-inside:avoid;margin:0 0 14px;padding:16px 16px 12px;border-radius:16px;background:var(--card-bg);border:1px solid var(--card-line);transition:box-shadow .3s,border-color .3s,transform .3s;animation:rise .4s ease}
+.wcard.new{animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wcard.lit{border-color:rgba(233,185,73,.95);box-shadow:0 0 0 2px rgba(233,185,73,.45),0 0 44px rgba(233,185,73,.5)}
+.wcard .txt{font-size:16px;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.wcard .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted)}
+.wcard .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wcard .acts{display:flex;gap:6px;flex-shrink:0}
+.like{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(233,185,73,.35);background:transparent;color:var(--gold-soft);cursor:pointer;font-size:13px;line-height:1.2}
+.like.on{background:rgba(233,185,73,.18);border-color:var(--gold)}
+.like svg{width:14px;height:14px;fill:currentColor}
+.mini{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;border:1px solid rgba(233,185,73,.35);background:transparent;color:var(--gold-soft);cursor:pointer;font-size:14px}
+.mini:hover,.like:hover{border-color:var(--gold)}
+
+/* fireworks */
+.fw-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fw-note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.fw-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);z-index:30;display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:999px;background:var(--bar-bg);border:1px solid rgba(233,185,73,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.35s;max-width:calc(100vw - 24px);overflow-x:auto}
+body.fw-mode .fw-bar{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.fw-tip{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:30;padding:8px 16px;border-radius:999px;background:rgba(233,185,73,.14);border:1px solid rgba(233,185,73,.4);color:var(--gold-soft);font-size:14px;opacity:0;pointer-events:none;transition:.35s}
+body.fw-mode .fw-tip{opacity:1}
+
+/* sign */
+.sign-grid{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}
+@media(max-width:820px){.sign-grid{grid-template-columns:1fr}}
+.tube-zone{display:flex;flex-direction:column;align-items:center;gap:16px}
+.tube{position:relative;width:130px;height:170px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.tube .body{position:absolute;left:10px;right:10px;bottom:0;height:128px;border-radius:14px 14px 22px 22px;background:linear-gradient(90deg,#8f0a20,#c8102e 45%,#8f0a20);border:2px solid var(--gold);box-shadow:inset 0 -10px 20px rgba(0,0,0,.25)}
+.tube .body::before,.tube .body::after{content:"";position:absolute;left:6px;right:6px;height:6px;background:var(--gold);opacity:.85;border-radius:3px}
+.tube .body::before{top:12px}.tube .body::after{bottom:14px}
+.tube .label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;writing-mode:vertical-rl;white-space:nowrap;height:84px;line-height:1;font-family:var(--serif);font-weight:900;color:var(--gold-soft);font-size:26px;letter-spacing:.18em;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.stick{position:absolute;width:12px;height:78px;border-radius:6px;background:linear-gradient(180deg,#f3d27a,#d9b06a);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.stick::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;border-radius:6px 6px 0 0;background:var(--red)}
+.tube.shake{animation:shake .9s ease-in-out 1}
+.tube.shake .stick.jump{animation:jump .8s ease-out .45s forwards}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) translateX(-3px)}40%{transform:rotate(8deg) translateX(3px)}60%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}}
+@keyframes jump{0%{transform:translateY(0) rotate(var(--r))}60%{transform:translateY(-46px) rotate(calc(var(--r) + 6deg))}100%{transform:translateY(-30px) rotate(calc(var(--r) + 3deg))}}
+.sign-card{border-radius:20px;padding:clamp(20px,4vw,34px);background:linear-gradient(180deg,#fff8ea,#f6e9cf);color:#3a2410;border:2px solid var(--red);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 6px #fff8ea,inset 0 0 0 8px rgba(200,16,46,.5);animation:flipIn .6s ease}
+@keyframes flipIn{from{opacity:0;transform:perspective(900px) rotateY(-70deg)}to{opacity:1;transform:none}}
+.sign-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8a6a3a;letter-spacing:.2em}
+.sign-name{font-family:var(--serif);font-weight:900;font-size:clamp(40px,7vw,72px);color:var(--red);line-height:1.1;margin:8px 0 2px}
+.sign-grade{display:inline-block;margin:6px 0 14px;padding:4px 14px;border-radius:999px;background:var(--red);color:#fff3d6;font-size:14px;font-weight:700;letter-spacing:.1em}
+.sign-verse{font-family:var(--serif);font-size:clamp(20px,3vw,28px);line-height:1.7;color:#4a2a12;margin:0 0 14px}
+.sign-read{font-size:15px;color:#5a3a1c;margin:0 0 16px}
+.sign-luck{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.sign-luck{grid-template-columns:repeat(2,1fr)}}
+.luck{padding:10px 12px;border-radius:12px;background:rgba(200,16,46,.07);border:1px solid rgba(200,16,46,.18);font-size:14px}
+.luck small{display:block;font-size:11px;color:#8a6a3a;letter-spacing:.15em}
+.luck .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.2)}
+.sign-empty{padding:34px 18px;text-align:center;border-radius:20px;border:2px dashed rgba(233,185,73,.4);color:var(--muted)}
+.sign-empty b{display:block;font-family:var(--serif);font-size:24px;color:var(--gold-soft);margin-bottom:6px}
+.disclaimer{margin-top:14px;font-size:12px;color:var(--muted)}
+
+/* keyword */
+.kw-form{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:10px;align-items:center}
+@media(max-width:720px){.kw-form{grid-template-columns:1fr 1fr}.kw-form .btn{grid-column:1/-1}}
+.kw-result{margin-top:22px;text-align:center;padding:24px 16px;border-radius:20px;background:var(--field-bg);border:1px solid rgba(233,185,73,.3);animation:rise .5s ease}
+.kw-label{font-size:13px;letter-spacing:.3em;color:var(--muted)}
+.kw-big{font-family:var(--serif);font-weight:900;font-size:clamp(48px,9vw,96px);line-height:1.15;color:var(--gold);margin:6px 0 4px;text-shadow:0 0 30px rgba(233,185,73,.4)}
+.kw-pun{font-size:15px;color:var(--gold-soft)}
+.kw-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.kw-chip{padding:6px 16px;border-radius:999px;border:1px solid var(--card-line-strong);color:var(--cream);font-size:15px}
+.kw-sentence{font-size:16px;color:var(--ink);max-width:560px;margin:0 auto 18px}
+
+/* blessing card */
+.card-grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:28px;align-items:start}
+@media(max-width:900px){.card-grid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid rgba(233,185,73,.4);background:transparent;color:var(--gold-soft);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#f3d27a,#e0a93a);color:#1b1206;border-color:transparent;font-weight:700}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.preview-wrap{display:flex;justify-content:center}
+#cardPreview{width:min(360px,100%);aspect-ratio:3/4;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.45);display:block}
+.copy-text{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--field-bg);border:1px dashed rgba(233,185,73,.35);font-size:14px;color:var(--ink)}
+
+/* world */
+.world-summary{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.stat{padding:12px 18px;border-radius:16px;background:rgba(233,185,73,.08);border:1px solid rgba(233,185,73,.25);font-size:14px;color:var(--muted)}
+.stat b{display:block;font-size:26px;color:var(--cream);font-variant-numeric:tabular-nums;line-height:1.2}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.city{padding:14px 16px;border-radius:16px;background:var(--card-bg);border:1px solid var(--card-line)}
+.city.in{background:rgba(233,185,73,.1);border-color:rgba(233,185,73,.45)}
+.city .n{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;color:var(--cream)}
+.city .n small{font-weight:400;color:var(--muted);font-size:12px}
+.city .t{font-variant-numeric:tabular-nums;font-size:26px;color:var(--gold-soft);margin:4px 0}
+.city .s{font-size:13px;color:var(--muted)}
+.city.in .s{color:var(--gold-soft)}
+
+/* footer, dock, modal, toast */
+footer{position:relative;z-index:1;text-align:center;padding:30px 16px 110px;color:var(--muted);font-size:13px}
+footer .brand{justify-content:center;margin-bottom:8px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;grid-template-columns:repeat(4,1fr);background:var(--bar-bg);border-top:1px solid rgba(233,185,73,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom)}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;text-decoration:none;color:var(--ink);font-size:12px}
+.dock a span{font-size:20px}
+@media(max-width:960px){.dock{display:grid}}
+.modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,20,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal-box{max-width:92vw;max-height:92vh;overflow:auto;padding:14px;border-radius:20px;background:var(--panel-solid);border:1px solid rgba(233,185,73,.4);text-align:center}
+.modal-box img{display:block;max-width:min(86vw,420px);max-height:68vh;height:auto;border-radius:12px;margin:0 auto}
+.modal-box p{margin:10px 0 12px;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:max(88px,calc(env(safe-area-inset-bottom) + 88px));transform:translateX(-50%) translateY(20px);z-index:50;padding:10px 18px;border-radius:999px;background:rgba(246,239,224,.96);color:#1b1206;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body:not(.fw-mode) .toast{bottom:max(88px,calc(env(safe-area-inset-bottom) + 88px))}
+@media(max-width:960px){.toast{bottom:calc(72px + env(safe-area-inset-bottom))}}
+html[data-theme="day"] .lantern b{box-shadow:inset -6px 0 12px rgba(0,0,0,.25),inset 6px 0 12px rgba(0,0,0,.25),0 0 0 2px rgba(255,246,227,.6)}
+.notice-bar{position:sticky;top:62px;z-index:15;width:min(1120px,calc(100% - 32px));margin:0 auto 10px;padding:10px 18px;border-radius:14px;background:var(--bar-bg);border:1px solid rgba(233,185,73,.55);color:var(--gold-soft);font-size:15px;line-height:1.5;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.notice-bar b{color:var(--cream)}
+.notice-bar div+div{margin-top:4px}
+body.fw-mode .notice-bar{opacity:0;pointer-events:none}
+.notice-bar{transition:opacity .35s}
+.thaw{padding:clamp(16px,3vw,26px)}
+.thaw-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.thaw-head h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);margin:0;color:var(--cream);font-weight:900}
+.thaw-pct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(26px,4vw,38px);color:var(--gold);line-height:1}
+.thaw-bar{height:14px;border-radius:999px;background:var(--card-line);overflow:hidden;margin:14px 0 8px}
+.thaw-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8fd3ff,var(--gold),#ff8a5c);transition:width .6s ease}
+.thaw-line{margin:0;font-size:15px;color:var(--ink)}
+.visit-stat{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--card-line);font-size:13px}
+.visit-stat b{color:var(--gold-soft);font-size:16px;margin:0 2px}
+.cd-kicker{margin:0 0 14px;font-family:var(--serif);font-size:clamp(22px,4vw,34px);font-weight:900;color:var(--gold-soft);letter-spacing:.1em}
+.spring-day{font-family:var(--serif);font-size:clamp(34px,7vw,72px);font-weight:900;color:var(--gold);margin-top:8px}
+.spring-sub{margin-top:14px;color:var(--muted);font-size:16px}
+.edit-box{width:100%}
+.edit-box textarea{min-height:64px;font-size:15px;padding:8px 10px}
+.edit-box .row{margin-top:8px}
+.edit-box input{padding:8px 10px;font-size:14px}
+.edit-box button{padding:6px 12px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.lantern{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="horn" viewBox="0 0 64 64">
+    <path d="M32 34C32 16 12 12 9 27C6 40 22 46 27 36C30 29 20 24 16 29" fill="none" stroke="#e9b949" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M32 34C32 16 52 12 55 27C58 40 42 46 37 36C34 29 44 24 48 29" fill="none" stroke="#e9b949" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="32" cy="40" r="6" fill="#c8102e"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#top"><svg><use href="#horn"/></svg>羊光<em>2027</em></a>
+  <nav class="nav" aria-label="导航">
+    <a href="#wish">羊愿墙</a><a href="#fireworks">烟花</a><a href="#sign">羊年签</a><a href="#keyword">年度关键词</a><a href="#card">祝福卡</a><a href="#world">全球跨年</a>
+  </nav>
+  <span style="display:inline-flex;gap:8px;flex:none">
+  <button class="icon-btn" id="themeBtn" aria-label="切换白天/夜晚配色" title="切换白天 / 夜晚配色">自动</button>
+  <button class="icon-btn" id="soundBtn" aria-label="关闭音效" title="烟花音效">♪ 音效开</button>
+  </span>
+</header>
+
+<main id="top">
+  <div class="notice-bar" id="noticeBar" hidden role="status"></div>
+  <section class="hero" id="hero" aria-label="跨年倒计时">
+    <div class="lantern l" aria-hidden="true"><i></i><b></b><u></u></div>
+    <div class="lantern r" aria-hidden="true"><i></i><b></b><u></u></div>
+    <div class="lantern small l" aria-hidden="true"><i></i><b></b><u></u></div>
+    <div class="lantern small r" aria-hidden="true"><i></i><b></b><u></u></div>
+
+    <span class="eyebrow" id="heroEyebrow"><b>2026年12月31日</b>· 跨年夜</span>
+    <h1 class="hero-title">羊光<em>2027</em></h1>
+    <p class="hero-sub">未来已来，喜气羊羊 · 把2026照亮，向羊年出发</p>
+
+    <div id="cdBlock">
+      <div class="cd-kicker" id="cdKicker" hidden></div>
+      <div class="cd" id="cdMain">
+        <div class="cd-unit"><div class="cd-num" id="cdD">--</div><div class="cd-lab">天</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cdH">--</div><div class="cd-lab">时</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cdM">--</div><div class="cd-lab">分</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cdS">--</div><div class="cd-lab">秒</div></div>
+      </div>
+      <p class="cd-caption" id="cdCaption"></p>
+    </div>
+    <div id="cdSpring" hidden>
+      <div class="hero-title" style="font-size:clamp(40px,8vw,88px)" id="springTitle">2027 新年已至</div>
+      <div class="spring-day" id="springDay"></div>
+      <div class="spring-sub">丁未羊年 · 愿你三羊开泰、喜气羊羊</div>
+    </div>
+    <div class="cd-sub" id="cdSub"><span id="cdSubLab"></span> <b id="cdSubTxt"></b></div>
+    <div class="year-progress"><span id="ypTxt">2026 年进度</span><div class="bar"><i id="ypBar"></i></div></div>
+
+    <div class="hero-cta">
+      <a class="btn red" href="#wish">写个羊愿</a>
+      <button class="btn" id="btnFw" type="button">放朵烟花</button>
+      <a class="btn ghost" href="#sign" id="btnSign">领羊签</a>
+    </div>
+    <p class="hero-hint">点击夜空任意位置也可以放烟花 · 2027年2月6日（正月初一）进入丁未羊年</p>
+  </section>
+
+  <div class="wrap">
+    <section class="panel thaw" id="thaw" aria-label="刘德华解冻倒计时">
+      <div class="thaw-head"><span class="sec-no">梗</span><h2>刘德华解冻倒计时</h2><span class="thaw-pct" id="thawPct">--</span></div>
+      <div class="thaw-bar"><i id="thawFill"></i></div>
+      <p class="thaw-line" id="thawLine"></p>
+      <p class="hint">进度从 2026 年大年初一（2月17日）算到 2027 年除夕（2月5日）。每到过年，《恭喜发财》就会准时“解冻”。</p>
+    </section>
+
+    <section class="panel" id="wish">
+      <div class="sec-head"><span class="sec-no">01</span><h2>羊愿墙</h2></div>
+      <p class="sec-desc">写下一句新年愿望，挂上羊愿墙。点「点亮」为别人的愿望加一份暖意，或随机点亮一个陌生人的心愿。</p>
+      <div class="wish-grid">
+        <form class="wish-form" id="wishForm" novalidate>
+          <label for="wishText" class="hint" style="margin-top:0">你的 2027 羊愿（40字以内）</label>
+          <textarea id="wishText" maxlength="40" placeholder="比如：愿家人平安健康，愿自己羊眉吐气" style="margin-top:6px"></textarea>
+          <div class="row">
+            <input type="text" id="wishName" maxlength="12" placeholder="署名（留空则匿名）" aria-label="署名">
+            <button class="btn" type="submit">挂上羊愿墙</button>
+          </div>
+          <p class="hint" id="wishCount"></p>
+        </form>
+        <div>
+          <div class="wall-mode" id="wallMode"><i></i>正在连接羊愿墙…</div>
+          <div class="wall-tools">
+            <button class="btn ghost sm" id="lightRandom" type="button">✨ 随机点亮一个愿望</button>
+            <button class="btn ghost sm" id="btnRefreshWish" type="button" hidden>刷新</button>
+            <span id="wallCount"></span>
+          </div>
+          <div class="wall" id="wall" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="fireworks">
+      <div class="sec-head"><span class="sec-no">02</span><h2>跨年烟花</h2></div>
+      <p class="sec-desc">烟花可以炸成「羊」「2027」「福」。全屏烟花模式下点击屏幕任意位置发射，适合录屏分享。</p>
+      <div class="fw-grid">
+        <button class="btn" data-fw="random" type="button">🎆 放一朵</button>
+        <button class="btn ghost" data-fw="羊" type="button">「羊」</button>
+        <button class="btn ghost" data-fw="2027" type="button">「2027」</button>
+        <button class="btn ghost" data-fw="福" type="button">「福」</button>
+        <button class="btn red" id="btnFwMode" type="button">全屏烟花模式</button>
+      </div>
+      <p class="fw-note">烟花越多，夜空越亮。手机端如觉卡顿，可关掉其他标签页。</p>
+    </section>
+
+    <section class="panel" id="sign">
+      <div class="sec-head"><span class="sec-no">03</span><h2>羊年签</h2></div>
+      <p class="sec-desc">摇一摇签筒，从 108 支羊年签中领一支属于你的。手机上也可以直接摇一摇手机。</p>
+      <div class="sign-grid">
+        <div class="tube-zone">
+          <div class="tube" id="tube" aria-hidden="true">
+            <div class="stick" style="left:22px;top:20px;--r:-8deg"></div>
+            <div class="stick" style="left:44px;top:6px;--r:-3deg"></div>
+            <div class="stick jump" style="left:59px;top:0;--r:0deg"></div>
+            <div class="stick" style="left:74px;top:8px;--r:3deg"></div>
+            <div class="stick" style="left:96px;top:22px;--r:8deg"></div>
+            <div class="body"><span class="label">羊签</span></div>
+          </div>
+          <button class="btn red" id="btnDraw" type="button">摇一摇 · 领羊签</button>
+        </div>
+        <div id="signResult"><div class="sign-empty"><b>今日尚未抽签</b>点击左侧按钮，摇出你的羊年签</div></div>
+      </div>
+      <p class="disclaimer">羊年签仅供娱乐互动，不构成任何运势预测、占卜结论或决策建议。</p>
+    </section>
+
+    <section class="panel" id="keyword">
+      <div class="sec-head"><span class="sec-no">04</span><h2>年度关键词</h2></div>
+      <p class="sec-desc">写下 3 个想带进 2027 的词，生成你的年度关键词海报。</p>
+      <form class="kw-form" id="kwForm" novalidate>
+        <input type="text" id="kw1" maxlength="6" placeholder="第一个词，如：勇敢" aria-label="第一个词">
+        <input type="text" id="kw2" maxlength="6" placeholder="第二个词，如：松弛" aria-label="第二个词">
+        <input type="text" id="kw3" maxlength="6" placeholder="第三个词，如：出发" aria-label="第三个词">
+        <button class="btn" type="submit">生成关键词</button>
+      </form>
+      <div id="kwResult"></div>
+    </section>
+
+    <section class="panel" id="card">
+      <div class="sec-head"><span class="sec-no">05</span><h2>祝福卡</h2></div>
+      <p class="sec-desc">选一句祝福，生成 1080×1440 的高清海报，发给想祝福的人。</p>
+      <div class="card-grid">
+        <div>
+          <div class="chips" id="styleChips" role="group" aria-label="选择祝福语">
+            <button class="chip" data-style="0" aria-pressed="true" type="button">喜气羊羊</button>
+            <button class="chip" data-style="1" aria-pressed="false" type="button">羊眉吐气</button>
+            <button class="chip" data-style="2" aria-pressed="false" type="button">未羊大吉</button>
+            <button class="chip" data-style="3" aria-pressed="false" type="button">羊光2027</button>
+          </div>
+          <div class="field"><label for="cardMsg">祝福语（可自行修改）</label><textarea id="cardMsg" maxlength="80" placeholder="写下你想说的话（留空则使用默认祝福语）" style="min-height:70px"></textarea></div>
+          <div class="field"><label for="toName">送给</label><input type="text" id="toName" placeholder="TA的名字 / 称呼（可留空）"></div>
+          <div class="field"><label for="fromName">落款</label><input type="text" id="fromName" placeholder="你的名字（可留空）"></div>
+          <div class="row">
+            <button class="btn red" id="btnSaveCard" type="button">保存祝福卡</button>
+            <button class="btn ghost" id="btnCopyCard" type="button">复制祝福文案</button>
+          </div>
+          <div class="copy-text" id="copyText"></div>
+        </div>
+        <div class="preview-wrap"><canvas id="cardPreview" width="1080" height="1440" aria-label="祝福卡预览"></canvas></div>
+      </div>
+    </section>
+
+    <section class="panel" id="world">
+      <div class="sec-head"><span class="sec-no">06</span><h2>全球跨年</h2></div>
+      <p class="sec-desc">2027 会顺着时区，一个城市一个城市地到来。看看哪里已经跨年，哪里还在倒数。</p>
+      <div class="world-summary">
+        <div class="stat"><b id="statIn">0</b>已进入 2027 的城市</div>
+        <div class="stat"><b id="statFirst">--</b>下一个迎来 2027 的城市 · 北京时间</div>
+        <div class="stat"><b id="statLast">--</b>最后迎来 2027 的城市 · 北京时间</div>
+      </div>
+      <div class="city-grid" id="cityGrid"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <a class="brand" href="#top"><svg><use href="#horn"/></svg>羊光<em>2027</em></a>
+  <p>未来已来，喜气羊羊 · 2026年12月31日，一起跨进 2027</p>
+  <p>羊年签与年度关键词均为娱乐互动，不构成运势预测。</p>
+  <p class="visit-stat" id="visitStat" hidden>本站已有 <b id="visitN">0</b> 位访客 · 页面浏览 <b id="viewN">0</b> 次</p>
+</footer>
+
+<nav class="dock" aria-label="快捷入口">
+  <a href="#wish"><span>✍️</span>写羊愿</a>
+  <a href="#fireworks" id="dockFw"><span>🎆</span>放烟花</a>
+  <a href="#sign"><span>🧧</span>领羊签</a>
+  <a href="#card"><span>🎁</span>祝福卡</a>
+</nav>
+
+<div class="fw-tip" id="fwTip">点击屏幕任意位置发射烟花</div>
+<div class="fw-bar" id="fwBar">
+  <button class="btn sm" data-fw="random" type="button">随意</button>
+  <button class="btn ghost sm" data-fw="羊" type="button">「羊」</button>
+  <button class="btn ghost sm" data-fw="2027" type="button">「2027」</button>
+  <button class="btn ghost sm" data-fw="福" type="button">「福」</button>
+  <button class="btn ghost sm" id="btnSalvo" type="button">连放</button>
+  <button class="btn red sm" id="btnExitFw" type="button">退出</button>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <div class="modal-box">
+    <img id="modalImg" alt="生成的图片">
+    <p>长按图片保存或分享（手机）· 或点击下方按钮下载</p>
+    <div class="row" style="justify-content:center"><a class="btn" id="modalDl" download>保存图片</a><button class="btn ghost" id="modalClose" type="button">关闭</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:100px 16px">羊光2027 需要开启 JavaScript 才能显示倒计时与烟花。</p></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 配置 ================= */
+const CONFIG = {
+  siteName: '羊光2027',
+  siteNameEn: 'YANGLIGHT 2027',
+  slogan: '把2026照亮，向羊年出发。',
+  // 上线后把正式域名填在这里（例如 'https://yanglight2027.com'），祝福卡会自动带上二维码
+  siteUrl: '',
+  // 羊年正月初一：2027-02-06 00:00（北京时间）
+  springFestivalUTC: Date.UTC(2027, 1, 5, 16, 0, 0),
+  newYearLocal: function(){ return new Date(2027, 0, 1, 0, 0, 0); }
+};
+
+const FONT_SERIF = '"Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC","Noto Sans SC",serif';
+const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif';
+const C = { red:'#c8102e', redDeep:'#9e0b22', gold:'#e9b949', goldSoft:'#f3d27a', cream:'#fff6e3', navy:'#0b1a3a', ink:'#f6efe0', muted:'#b8b3d3' };
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const pad = n => String(n).padStart(2, '0');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+let toastTimer = 0;
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ================= 音效（Web Audio 合成，无外部资源） ================= */
+const Sound = {
+  ctx: null, noise: null, muted: store.get('yl_muted', false),
+  ensure(){
+    if (this.muted) return false;
+    if (!this.ctx){
+      try{
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        this.ctx = new AC();
+        const len = this.ctx.sampleRate * 1.5, buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        this.noise = buf;
+      }catch(e){ return false; }
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return true;
+  },
+  launch(){
+    if (!this.ensure()) return;
+    const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(500, t); o.frequency.exponentialRampToValueAtTime(1400, t + 0.7);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+    o.connect(g).connect(this.ctx.destination); o.start(t); o.stop(t + 0.8);
+  },
+  boom(size){
+    if (!this.ensure()) return;
+    const t = this.ctx.currentTime, s = this.ctx.createBufferSource(), f = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+    s.buffer = this.noise; f.type = 'lowpass'; f.frequency.setValueAtTime(900 * size, t); f.frequency.exponentialRampToValueAtTime(90, t + 1.1);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22 * size, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    s.connect(f).connect(g).connect(this.ctx.destination); s.start(t); s.stop(t + 1.3);
+  }
+};
+const soundBtn = $('#soundBtn');
+function renderSound(){ soundBtn.textContent = Sound.muted ? '♪ 音效关' : '♪ 音效开'; soundBtn.setAttribute('aria-label', Sound.muted ? '开启音效' : '关闭音效'); }
+soundBtn.addEventListener('click', () => { Sound.muted = !Sound.muted; store.set('yl_muted', Sound.muted); if (!Sound.muted) Sound.ensure(); renderSound(); });
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { if (!Sound.muted) Sound.ensure(); }, { once: false, passive: true }));
+renderSound();
+
+/* ================= 夜空 + 烟花 ================= */
+const Sky = (() => {
+  const cv = $('#sky'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, DPR = 1, t = 0, last = 0;
+  let stars = [], particles = [], rockets = [], flashes = [];
+  const shapeCache = {};
+
+  function resize(){
+    W = innerWidth; H = innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, W < 640 ? 1.5 : 2);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const n = Math.round(W * H / 9000);
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H * 0.8, r: 0.3 + Math.random() * 1.2, p: Math.random() * 6.28, s: 0.6 + Math.random() * 1.6 }));
+  }
+
+  function hillBack(x){ return H * 0.84 - H * 0.05 * Math.sin(x / W * 2.4 + 0.6) - H * 0.02 * Math.sin(x / W * 5.1); }
+  function hillFront(x){ return H * 0.92 - H * 0.03 * Math.sin(x / W * 1.7 + 2.1) - H * 0.012 * Math.sin(x / W * 6.3 + 1); }
+  function fillHill(fn, color){
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W + 8; x += 8) ctx.lineTo(x, fn(x));
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  }
+  const SHEEP = [{ x: 0.13, s: 1.1, f: 1 }, { x: 0.21, s: 0.85, f: -1 }, { x: 0.3, s: 1.25, f: 1 }, { x: 0.37, s: 0.75, f: -1 }, { x: 0.73, s: 1.15, f: -1 }, { x: 0.82, s: 0.95, f: 1 }];
+  function drawSheep(x, y, s, f, color){ drawSheepShape(ctx, x, y, s, f, color || '#070d1f'); }
+
+  let theme = 'night';
+  const PAL = { night: ['#ffd36b', '#ff5d5d', '#fff4d6', '#ffa24a', '#f9a8d4', '#a5d8ff'], day: ['#fff4d6', '#ffd36b', '#ffe9a8', '#ffffff', '#ffc2d1', '#ffe08a'] };
+  const CLOUDS = [[0.12, 0.22, 1.2], [0.38, 0.12, 0.9], [0.62, 0.27, 1.4], [0.88, 0.15, 1.0], [0.5, 0.52, 0.8]];
+  function drawCloud(cx, cy, s){
+    ctx.fillStyle = 'rgba(255,236,210,0.15)';
+    for (const b of [[0, 0, 70], [-60, 12, 46], [62, 10, 50], [-20, -22, 48], [26, -18, 44]]){
+      ctx.beginPath(); ctx.ellipse(cx + b[0] * s, cy + b[1] * s, b[2] * s, b[2] * 0.62 * s, 0, 0, 6.2832); ctx.fill();
+    }
+  }
+  function drawFlock(narrow, color){
+    const base = Math.max(9, Math.min(H * 0.022, 18));
+    const flock = narrow ? [SHEEP[1], SHEEP[2], SHEEP[4], SHEEP[5]] : SHEEP;
+    for (const sh of flock) drawSheep(sh.x * W, hillFront(sh.x * W) + 1, base * sh.s, sh.f, color);
+  }
+  function drawScene(){
+    const narrow = W < 640;
+    const mr = narrow ? 13 : clamp(Math.min(W, H) * 0.045, 18, 44), mx = narrow ? W - 40 : W * 0.8, my = narrow ? 80 : H * 0.17;
+    if (theme === 'day'){
+      // 白天：红色系，红霞满天、祥云、太阳
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#ef6c57'); g.addColorStop(0.45, '#d8323f'); g.addColorStop(1, '#9e0b22');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const mg = ctx.createRadialGradient(mx, my, mr * 0.5, mx, my, mr * 5);
+      mg.addColorStop(0, 'rgba(255,246,214,0.8)'); mg.addColorStop(0.3, 'rgba(255,214,120,0.32)'); mg.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 5, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#fff6d8'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.2832); ctx.fill();
+      const drift = Math.sin(t * 0.05) * 18;
+      for (const c of CLOUDS) drawCloud(c[0] * W + drift * c[2], c[1] * H, c[2] * (narrow ? 0.7 : 1));
+      fillHill(hillBack, '#b3152d');
+      drawFlock(narrow, '#6e0616');
+      fillHill(hillFront, '#830a1e');
+      return;
+    }
+    // 夜晚：夜空蓝
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#060b1d'); g.addColorStop(0.5, '#0b1a3a'); g.addColorStop(0.82, '#17265a'); g.addColorStop(1, '#1d2a5c');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // 地平线暖光
+    const hz = ctx.createRadialGradient(W * 0.5, H * 0.86, 10, W * 0.5, H * 0.86, Math.max(W, H) * 0.55);
+    hz.addColorStop(0, 'rgba(233,185,73,0.22)'); hz.addColorStop(0.5, 'rgba(233,120,73,0.07)'); hz.addColorStop(1, 'rgba(233,120,73,0)');
+    ctx.fillStyle = hz; ctx.fillRect(0, 0, W, H);
+    // 月亮（窄屏时放到右上角，避免压住标题与倒计时）
+    const mg = ctx.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 4);
+    mg.addColorStop(0, 'rgba(255,240,200,0.35)'); mg.addColorStop(1, 'rgba(255,240,200,0)');
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 4, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#fff1c9'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = 'rgba(233,185,73,0.18)'; ctx.beginPath(); ctx.arc(mx - mr * 0.3, my - mr * 0.2, mr * 0.22, 0, 6.2832); ctx.arc(mx + mr * 0.35, my + mr * 0.3, mr * 0.14, 0, 6.2832); ctx.fill();
+    // 星星
+    ctx.fillStyle = '#fff6e3';
+    for (const s of stars){
+      ctx.globalAlpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * s.s + s.p));
+      ctx.fillRect(s.x, s.y, s.r, s.r);
+    }
+    ctx.globalAlpha = 1;
+    // 山丘与羊群
+    fillHill(hillBack, '#15234d');
+    drawFlock(narrow);
+    fillHill(hillFront, '#070d1f');
+  }
+
+  function addParticle(p){ if (particles.length < 3200) particles.push(p); }
+
+  function explode(x, y, kind, pts){
+    const sc = clamp(H / 820, 0.65, 1.35);
+    const P = theme === 'day' ? PAL.day : PAL.night;
+    const base = kind === 'willow' ? '#ffd98a' : P[(Math.random() * (kind === 'shape' ? Math.min(4, P.length) : P.length)) | 0];
+    if (kind === 'burst'){
+      const n = 110 + (Math.random() * 50 | 0);
+      for (let i = 0; i < n; i++){
+        const a = Math.random() * 6.2832, v = (120 + Math.random() * 320) * sc;
+        addParticle({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.1 + Math.random() * 0.9, max: 2, drag: 0.985, grav: 70, c: base, w: 2.2, tw: 0.5 });
+      }
+    } else if (kind === 'ring'){
+      const n = 72, v = 360 * sc;
+      for (let i = 0; i < n; i++){
+        const a = i / n * 6.2832, vv = v * (0.97 + Math.random() * 0.06);
+        addParticle({ x, y, px: x, py: y, vx: Math.cos(a) * vv, vy: Math.sin(a) * vv, life: 1.5, max: 1.5, drag: 0.982, grav: 40, c: base, w: 2.4, tw: 0.3 });
+      }
+      for (let i = 0; i < 50; i++){
+        const a = Math.random() * 6.2832, vv = (40 + Math.random() * 120) * sc;
+        addParticle({ x, y, px: x, py: y, vx: Math.cos(a) * vv, vy: Math.sin(a) * vv, life: 1.2, max: 1.2, drag: 0.98, grav: 60, c: '#fff4d6', w: 2, tw: 0.6 });
+      }
+    } else if (kind === 'willow'){
+      const n = 110;
+      for (let i = 0; i < n; i++){
+        const a = Math.random() * 6.2832, v = (90 + Math.random() * 200) * sc;
+        addParticle({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.9, life: 2.4 + Math.random() * 0.8, max: 3.2, drag: 0.975, grav: 95, c: base, w: 1.8, tw: 0.7 });
+      }
+    } else if (kind === 'shape' && pts){
+      const S = Math.min(W, H) * 0.6;
+      const col = ['#ffd36b', '#ffe9a8', '#fff4d6'][(Math.random() * 3) | 0];
+      for (const p of pts){
+        const tx = p[0] * S, ty = p[1] * S;
+        addParticle({ x, y, px: x, py: y, vx: tx * 6.2, vy: ty * 6.2, life: 2.1 + Math.random() * 0.4, max: 2.5, drag: 0.9, grav: 30, c: col, w: 3.4, tw: 0.25 });
+      }
+      for (let i = 0; i < 40; i++){
+        const a = Math.random() * 6.2832, v = (60 + Math.random() * 160) * sc;
+        addParticle({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.0, max: 1.0, drag: 0.975, grav: 50, c: '#ffd36b', w: 1.8, tw: 0.6 });
+      }
+    }
+    flashes.push({ x, y, r: 60 * sc * (kind === 'shape' ? 1.6 : 1), life: 0.18, max: 0.18 });
+    const big = kind === 'shape' ? 1.1 : 0.8 + Math.random() * 0.4;
+    Sound.boom(big);
+  }
+
+  function sampleText(text){
+    if (shapeCache[text]) return shapeCache[text];
+    const size = 240, c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d');
+    let fs = 190; g.font = '900 ' + fs + 'px ' + FONT_SANS;
+    const w = g.measureText(text).width;
+    if (w > size * 0.9){ fs = Math.floor(fs * size * 0.9 / w); g.font = '900 ' + fs + 'px ' + FONT_SANS; }
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, size / 2, size / 2);
+    const d = g.getImageData(0, 0, size, size).data, pts = [];
+    for (let y = 0; y < size; y += 3) for (let x = 0; x < size; x += 3) if (d[(y * size + x) * 4 + 3] > 128) pts.push([(x - size / 2) / size, (y - size / 2) / size]);
+    // 均匀抽样约 260 个点
+    for (let i = pts.length - 1; i > 0; i--){ const j = (Math.random() * (i + 1)) | 0; const tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp; }
+    const out = pts.slice(0, 260);
+    shapeCache[text] = out;
+    return out;
+  }
+
+  function launch(kind, text, x, targetY){
+    const sc = clamp(H / 820, 0.65, 1.35);
+    x = x == null ? W * (0.15 + Math.random() * 0.7) : x;
+    targetY = targetY == null ? H * (0.16 + Math.random() * 0.3) : targetY;
+    const dist = H - targetY;
+    const v = Math.sqrt(2 * 900 * dist) * 1.02; // px/s，以固定加速度减速
+    rockets.push({ x, y: H + 6, vx: (Math.random() - 0.5) * 30, vy: -v, kind, text, targetY });
+    Sound.launch();
+  }
+
+  function update(dt){
+    const k60 = dt * 60;
+    for (let i = rockets.length - 1; i >= 0; i--){
+      const r = rockets[i];
+      r.vy += 900 * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+      addParticle({ x: r.x, y: r.y, px: r.x, py: r.y, vx: (Math.random() - 0.5) * 20, vy: 40, life: 0.35, max: 0.35, drag: 0.96, grav: 0, c: '#ffe6a8', w: 1.6, tw: 0 });
+      if (r.y <= r.targetY || r.vy >= -40){
+        rockets.splice(i, 1);
+        if (r.kind === 'shape') explode(r.x, r.y, 'shape', sampleText(r.text));
+        else explode(r.x, r.y, r.kind);
+      }
+    }
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (let i = particles.length - 1; i >= 0; i--){
+      const p = particles[i];
+      p.px = p.x; p.py = p.y;
+      const dr = Math.pow(p.drag, k60);
+      p.vx *= dr; p.vy *= dr; p.vy += p.grav * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0){ particles.splice(i, 1); continue; }
+      const r = p.life / p.max;
+      let a = r < 0.4 ? r / 0.4 : 1;
+      if (p.tw > 0 && r < 0.5) a *= 0.55 + 0.45 * Math.sin(t * 40 + i);
+      ctx.globalAlpha = a; ctx.strokeStyle = p.c; ctx.lineWidth = p.w * (0.6 + 0.4 * r);
+      ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x + 0.01, p.y + 0.01); ctx.stroke();
+    }
+    for (let i = flashes.length - 1; i >= 0; i--){
+      const f = flashes[i]; f.life -= dt;
+      if (f.life <= 0){ flashes.splice(i, 1); continue; }
+      const a = f.life / f.max, g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+      g.addColorStop(0, 'rgba(255,245,220,' + (0.55 * a) + ')'); g.addColorStop(1, 'rgba(255,200,120,0)');
+      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function loop(now){
+    requestAnimationFrame(loop);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now; t += dt;
+    drawScene(); update(dt);
+  }
+
+  // 环境烟花：仅在首屏可见、非全屏模式、未开启减少动效时
+  let ambientTimer = 0;
+  function scheduleAmbient(){
+    clearTimeout(ambientTimer);
+    ambientTimer = setTimeout(() => {
+      const heroVisible = window.scrollY < innerHeight * 0.9;
+      if (!document.hidden && !document.body.classList.contains('fw-mode') && heroVisible && particles.length < 1600){
+        const kinds = ['burst', 'ring', 'willow', 'burst'];
+        launch(kinds[(Math.random() * kinds.length) | 0]);
+      }
+      scheduleAmbient();
+    }, theme === 'day' ? 8000 + Math.random() * 5000 : 4200 + Math.random() * 3500);
+  }
+
+  addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(loop);
+  if (!reduced){ setTimeout(() => launch('burst'), 900); setTimeout(() => launch('ring'), 1900); scheduleAmbient(); }
+
+  return {
+    setTheme(th){ theme = th === 'day' ? 'day' : 'night'; },
+    theme: () => theme,
+    launch,
+    fire(kind, text){ // 对外接口：random / shape
+      if (text) launch('shape', text);
+      else {
+        const kinds = ['burst', 'ring', 'willow'];
+        launch(kinds[(Math.random() * kinds.length) | 0]);
+      }
+    },
+    salvo(){
+      const texts = ['', '', '羊', '2027', '福', '', '羊', '福'];
+      texts.forEach((tx, i) => setTimeout(() => { if (tx) launch('shape', tx, W * (0.18 + 0.64 * ((i * 0.37) % 1))); else Sky.fire(); }, i * 260));
+    },
+    enterMode(){ document.body.classList.add('fw-mode'); window.scrollTo(0, 0); },
+    exitMode(){ document.body.classList.remove('fw-mode'); },
+    tap(x, y){
+      const kinds = ['burst', 'ring', 'willow'];
+      launch(kinds[(Math.random() * kinds.length) | 0], null, x, clamp(y, H * 0.08, H * 0.62));
+    },
+    state(){ return { particles: particles.length, rockets: rockets.length, W, H, mode: document.body.classList.contains('fw-mode') }; }
+  };
+})();
+
+
+/* ================= 通用绘制工具 ================= */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function makeCanvas(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function rr(g, x, y, w, h, r){
+  g.beginPath(); g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function drawHorn(g, cx, cy, s, color, lw, head){
+  g.save(); g.translate(cx, cy); g.scale(s, s); g.strokeStyle = color; g.lineWidth = lw / s; g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(0, -6); g.bezierCurveTo(0, -24, -20, -28, -23, -13); g.bezierCurveTo(-26, 0, -10, 6, -5, -4); g.bezierCurveTo(-2, -11, -12, -16, -16, -11);
+  g.moveTo(0, -6); g.bezierCurveTo(0, -24, 20, -28, 23, -13); g.bezierCurveTo(26, 0, 10, 6, 5, -4); g.bezierCurveTo(2, -11, 12, -16, 16, -11);
+  g.stroke();
+  if (head !== false){ g.fillStyle = C.red; g.beginPath(); g.arc(0, 0, 6, 0, 6.2832); g.fill(); }
+  g.restore();
+}
+function drawSheepShape(g, x, y, s, f, color){
+  // 以脚底为原点：云团身体 + 前伸的头颈 + 四条细腿
+  g.save(); g.translate(x, y); g.scale(f * s, s); g.fillStyle = color; g.strokeStyle = color; g.lineCap = 'round';
+  g.lineWidth = 0.17; g.beginPath();
+  for (const lx of [-0.95, -0.55, 0.3, 0.7]){ g.moveTo(lx, -0.6); g.lineTo(lx, 0); }
+  g.stroke();
+  const blobs = [[-0.1, -0.95, 0.78], [-0.8, -0.9, 0.58], [0.5, -0.95, 0.58], [-0.45, -1.38, 0.52], [0.2, -1.38, 0.52], [-0.12, -1.55, 0.48], [-1.25, -0.8, 0.34]];
+  g.beginPath();
+  for (const b of blobs){ g.moveTo(b[0] + b[2], b[1]); g.arc(b[0], b[1], b[2], 0, 6.2832); }
+  g.fill();
+  g.lineWidth = 0.32; g.beginPath(); g.moveTo(0.6, -1.05); g.lineTo(1.25, -0.88); g.stroke();
+  g.beginPath(); g.ellipse(1.42, -0.84, 0.38, 0.22, 0.3, 0, 6.2832); g.fill();
+  g.beginPath(); g.ellipse(1.12, -1.02, 0.2, 0.09, -0.6, 0, 6.2832); g.fill();
+  g.lineWidth = 0.1; g.beginPath(); g.arc(1.2, -1.12, 0.22, 0.2, 4.2); g.stroke();
+  g.beginPath(); g.arc(1.22, -1.16, 0.11, 0.3, 4.6); g.stroke();
+  g.restore();
+}
+function stars(g, w, h, rnd, n){
+  g.fillStyle = '#fff6e3';
+  for (let i = 0; i < (n || 170); i++){ g.globalAlpha = 0.25 + rnd() * 0.6; const r = 0.6 + rnd() * 1.8; g.fillRect(rnd() * w, rnd() * h * 0.85, r, r); }
+  g.globalAlpha = 1;
+}
+function nightBG(g, w, h, seed){
+  const grd = g.createLinearGradient(0, 0, 0, h);
+  grd.addColorStop(0, '#070d22'); grd.addColorStop(0.55, '#0b1a3a'); grd.addColorStop(1, '#1d2a5c');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  stars(g, w, h, mulberry32(seed || 1));
+}
+function wrapText(g, text, maxW){
+  const lines = []; let line = '';
+  for (const ch of text){
+    if (ctx_measure(g, line + ch) > maxW && line){ lines.push(line); line = ch; }
+    else line += ch;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function ctx_measure(g, s){ return g.measureText(s).width; }
+function fitFont(g, text, size, maxW, family, weight){
+  let s = size; g.font = weight + ' ' + s + 'px ' + family;
+  while (g.measureText(text).width > maxW && s > 14){ s -= 2; g.font = weight + ' ' + s + 'px ' + family; }
+  return s;
+}
+function shadow(g){ g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24; g.shadowOffsetY = 8; }
+function noShadow(g){ g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0; }
+function frame(g, color){
+  g.strokeStyle = color; g.lineWidth = 4; rr(g, 48, 48, 984, 1344, 30); g.stroke();
+  g.strokeStyle = 'rgba(243,210,122,.3)'; g.lineWidth = 1.5; rr(g, 64, 64, 952, 1312, 22); g.stroke();
+}
+function drawLantern(g, x, y, s){
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.strokeStyle = C.gold; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -40); g.lineTo(0, -10); g.stroke();
+  g.fillStyle = C.gold; rr(g, -20, -12, 40, 12, 4); g.fill();
+  const rg = g.createRadialGradient(-8, 26, 4, 0, 30, 44);
+  rg.addColorStop(0, '#f0455a'); rg.addColorStop(1, '#8f0a20');
+  g.fillStyle = rg; g.beginPath(); g.ellipse(0, 30, 32, 36, 0, 0, 6.2832); g.fill();
+  g.strokeStyle = 'rgba(255,214,120,.45)'; g.lineWidth = 1.5;
+  for (const k of [-16, 0, 16]){ g.beginPath(); g.ellipse(0, 30, Math.abs(k) * 0.9 + 8, 35, 0, 0, 6.2832); g.stroke(); }
+  g.fillStyle = C.gold; rr(g, -14, 62, 28, 10, 4); g.fill();
+  g.strokeStyle = C.gold; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 72); g.lineTo(0, 96); g.stroke();
+  g.fillStyle = C.red; g.beginPath(); g.ellipse(0, 100, 5, 10, 0, 0, 6.2832); g.fill();
+  g.restore();
+}
+function drawDots(g, cx, cy, r, color, rnd, n){
+  g.save(); g.strokeStyle = color; g.fillStyle = color; g.lineCap = 'round';
+  for (let i = 0; i < n; i++){
+    const a = rnd() * 6.2832, l = r * (0.35 + rnd() * 0.65);
+    const x2 = cx + Math.cos(a) * l, y2 = cy + Math.sin(a) * l;
+    g.globalAlpha = 0.45 + rnd() * 0.5; g.lineWidth = 3 + rnd() * 3;
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * l * 0.25, cy + Math.sin(a) * l * 0.25); g.lineTo(x2, y2); g.stroke();
+    g.beginPath(); g.arc(x2, y2, 2.5 + rnd() * 3, 0, 6.2832); g.fill();
+  }
+  g.restore();
+}
+function cloud(g, x, y, f){
+  g.save(); g.translate(x, y); g.scale(f, 1); g.strokeStyle = 'rgba(233,185,73,.85)'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.arc(0, 0, 26, 0.5, 5.6); g.stroke();
+  g.beginPath(); g.arc(-36, 14, 16, 0.6, 5.4); g.stroke();
+  g.beginPath(); g.moveTo(-8, 26); g.lineTo(72, 26); g.stroke();
+  g.restore();
+}
+
+/* ================= 图片预览 / 复制 ================= */
+function showImage(canvas, name){
+  const url = canvas.toDataURL('image/png');
+  $('#modalImg').src = url;
+  const dl = $('#modalDl'); dl.href = url; dl.download = name;
+  $('#modal').hidden = false; document.body.style.overflow = 'hidden';
+}
+function closeModal(){ $('#modal').hidden = true; document.body.style.overflow = ''; }
+function fallbackCopy(t){
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); toast(ok ? '已复制' : '复制失败，请长按文字手动复制');
+}
+function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(() => toast('已复制'), () => fallbackCopy(t));
+  fallbackCopy(t);
+}
+
+/* ================= 倒计时：按日期自动切换阶段 =================
+   跨年前：倒数到元旦 + 春节倒数｜1月1日：元旦已至 + 春节倒数｜1月2日到除夕：只显示春节倒数
+   初一到十五：新年已至 + 当天是初几｜十六起：倒数到当年 12 月 31 日，当晚再倒数到新年零点 */
+const Countdown = (() => {
+  const el = { d: $('#cdD'), h: $('#cdH'), m: $('#cdM'), s: $('#cdS') };
+  const prev = {};
+  const hero = $('#hero');
+  const DAY = 86400000, SITE_YEAR = 2027;
+  // 各年农历正月初一 00:00（北京时间）
+  const CNY = { 2027: Date.UTC(2027, 1, 5, 16), 2028: Date.UTC(2028, 0, 25, 16), 2029: Date.UTC(2029, 1, 12, 16), 2030: Date.UTC(2030, 1, 2, 16) };
+  const DAYNAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五'];
+  function split(ms){
+    const sec = Math.floor(Math.max(0, ms) / 1000);
+    return { d: Math.floor(sec / 86400), h: Math.floor(sec / 3600) % 24, m: Math.floor(sec / 60) % 60, s: sec % 60 };
+  }
+  function cnDur(ms){
+    const p = split(ms);
+    if (p.d > 0) return p.d + ' 天 ' + p.h + ' 时';
+    if (p.h > 0) return p.h + ' 时 ' + pad(p.m) + ' 分';
+    return p.m + ' 分 ' + pad(p.s) + ' 秒';
+  }
+  function tzLabel(now){
+    const off = -now.getTimezoneOffset(), sg = off >= 0 ? '+' : '-', a = Math.abs(off);
+    return 'UTC' + sg + Math.floor(a / 60) + (a % 60 ? ':' + pad(a % 60) : '');
+  }
+  function setNum(k, v){
+    const s = pad(v);
+    if (el[k].textContent !== s){
+      el[k].textContent = s;
+      if (!reduced && prev[k] !== undefined){ el[k].classList.remove('pop'); void el[k].offsetWidth; el[k].classList.add('pop'); }
+    }
+    prev[k] = s;
+  }
+  function springDayName(n){ return (n <= 10 ? '大年初' : '正月') + DAYNAMES[n - 1]; }
+  function cnyDate(ms){ const d = new Date(ms + 8 * 3600000); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日'; }
+  function phase(now){
+    const t = now.getTime(), y = now.getFullYear(), cny = CNY[y];
+    if (t < new Date(SITE_YEAR, 0, 1).getTime()) return { kind: 'nye', target: new Date(SITE_YEAR, 0, 1), cny: CNY[SITE_YEAR], year: y };
+    if (t < new Date(SITE_YEAR, 0, 2).getTime()) return { kind: 'yuandan', target: CNY[SITE_YEAR], year: SITE_YEAR };
+    if (cny && t < cny) return { kind: 'cny', target: cny, year: y };
+    if (cny && t < cny + 15 * DAY) return { kind: 'spring', day: Math.floor((t - cny) / DAY) + 1, year: y };
+    const dec31 = new Date(y, 11, 31);
+    if (t < dec31.getTime()) return { kind: 'nyeve', target: dec31, year: y };
+    const next = new Date(y + 1, 0, 1);
+    if (t < next.getTime()) return { kind: 'tonight', target: next, year: y + 1 };
+    const cny2 = CNY[y];
+    if (cny2 && t < cny2) return { kind: (now.getMonth() === 0 && now.getDate() === 1) ? 'yuandan' : 'cny', target: cny2, year: y };
+    if (cny2 && t < cny2 + 15 * DAY) return { kind: 'spring', day: Math.floor((t - cny2) / DAY) + 1, year: y };
+    return { kind: 'far', year: y };
+  }
+  function tick(now){
+    now = now || new Date();
+    const ph = phase(now), spring = ph.kind === 'spring';
+    $('#cdBlock').hidden = spring; $('#cdSpring').hidden = !spring;
+    hero.classList.toggle('newyear', ph.kind !== 'nye');
+    const md = (now.getMonth() + 1) + '月' + now.getDate() + '日', eb = $('#heroEyebrow'), sub = $('#cdSub'), kicker = $('#cdKicker');
+    if (spring){
+      $('#springTitle').textContent = ph.year + ' 新年已至';
+      $('#springDay').textContent = springDayName(ph.day);
+      sub.hidden = true; kicker.hidden = true;
+      eb.innerHTML = '<b>' + ph.year + '年' + md + '</b> · ' + springDayName(ph.day);
+    } else {
+      const p = split(ph.target - now);
+      setNum('d', p.d); setNum('h', p.h); setNum('m', p.m); setNum('s', p.s);
+      const cap = $('#cdCaption'), y = ph.year;
+      kicker.hidden = true; sub.hidden = true;
+      if (ph.kind === 'nye'){
+        cap.textContent = '距离 ' + ph.target.getFullYear() + '年1月1日 00:00（按你所在的时区 ' + tzLabel(now) + '）';
+        if (ph.cny > now.getTime()){ sub.hidden = false; $('#cdSubLab').textContent = '迎羊年 · 距春节（2027年2月6日）还有'; $('#cdSubTxt').textContent = cnDur(ph.cny - now.getTime()); }
+        const days = Math.round((new Date(2026, 11, 31) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / DAY);
+        eb.innerHTML = days === 0 ? '<b>今晚就是跨年夜</b> · 2026年12月31日' : '<b>2026年12月31日</b> · 跨年夜 · 还有 ' + days + ' 天';
+      } else if (ph.kind === 'yuandan'){
+        kicker.textContent = '元旦已至 · 新年快乐'; kicker.hidden = false;
+        cap.textContent = '距离农历新年（北京时间 ' + cnyDate(ph.target) + ' 00:00）';
+        eb.innerHTML = '<b>' + y + '年' + md + '</b> · 元旦';
+      } else if (ph.kind === 'cny'){
+        cap.textContent = '距离农历新年（北京时间 ' + cnyDate(ph.target) + ' 00:00）';
+        eb.innerHTML = '<b>' + y + '年' + md + '</b> · 距春节还有 ' + Math.ceil((ph.target - now.getTime()) / DAY) + ' 天';
+      } else if (ph.kind === 'nyeve'){
+        cap.textContent = '距离 ' + y + '年12月31日 跨年夜';
+        eb.innerHTML = '<b>' + y + '年' + md + '</b> · 距跨年夜还有 ' + Math.ceil((ph.target - now.getTime()) / DAY) + ' 天';
+      } else if (ph.kind === 'tonight'){
+        cap.textContent = '今晚就是跨年夜 · 距离 ' + y + '年1月1日 00:00';
+        eb.innerHTML = '<b>' + (y - 1) + '年12月31日</b> · 今晚跨年夜';
+      } else {
+        cap.textContent = '新的一年，愿你羊光满面';
+        eb.innerHTML = '<b>' + y + '年' + md + '</b>';
+      }
+    }
+    const y = now.getFullYear(), start = new Date(y, 0, 1), end = new Date(y + 1, 0, 1), pct = clamp((now - start) / (end - start) * 100, 0, 100);
+    $('#ypTxt').textContent = y + ' 年进度 ' + pct.toFixed(1) + '%';
+    $('#ypBar').style.width = pct.toFixed(2) + '%';
+    return ph;
+  }
+  tick();
+  setInterval(tick, 1000);
+  return { tick, cnDur, split, phase, springDayName };
+})();
+
+function wishCard(w){
+  const W = 1080, H = 1350, c = makeCanvas(W, H), g = c.getContext('2d');
+  nightBG(g, W, H, 7);
+  const rg = g.createRadialGradient(W * 0.5, H * 0.95, 20, W * 0.5, H * 0.95, 760);
+  rg.addColorStop(0, 'rgba(233,185,73,.28)'); rg.addColorStop(1, 'rgba(233,185,73,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#0a1430';
+  g.beginPath(); g.moveTo(0, H); g.quadraticCurveTo(W * 0.25, H - 90, W * 0.5, H - 50); g.quadraticCurveTo(W * 0.75, H - 10, W, H - 60); g.lineTo(W, H); g.closePath(); g.fill();
+  drawSheepShape(g, W * 0.8, H - 66, 30, -1, '#070d1f');
+  drawSheepShape(g, W * 0.9, H - 62, 22, 1, '#070d1f');
+  g.strokeStyle = 'rgba(233,185,73,.75)'; g.lineWidth = 3; rr(g, 48, 48, W - 96, H - 96, 28); g.stroke();
+  g.strokeStyle = 'rgba(233,185,73,.25)'; g.lineWidth = 1; rr(g, 62, 62, W - 124, H - 124, 22); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  drawHorn(g, W / 2, 150, 1.7, C.gold, 4);
+  g.fillStyle = C.gold; g.font = '900 46px ' + FONT_SERIF; g.fillText('羊光2027', W / 2, 236);
+  g.fillStyle = 'rgba(243,210,122,.8)'; g.font = '500 22px ' + FONT_SANS; g.fillText('Y A N G L I G H T   2 0 2 7', W / 2, 280);
+  const fs = fitFont(g, w.t, w.t.length > 24 ? 60 : 72, 820, FONT_SERIF, 900);
+  g.fillStyle = C.cream; shadow(g);
+  const lines = wrapText(g, w.t, 820), lh = fs * 1.55, startY = 660 - (lines.length - 1) * lh / 2;
+  lines.forEach((ln, i) => g.fillText(ln, W / 2, startY + i * lh));
+  noShadow(g);
+  g.textAlign = 'right'; g.fillStyle = C.goldSoft; g.font = '500 38px ' + FONT_SANS;
+  g.fillText('—— ' + (w.n || '一只匿名羊'), W / 2 + 410, startY + (lines.length - 1) * lh + 110);
+  g.textAlign = 'center';
+  g.fillStyle = C.muted; g.font = '400 30px ' + FONT_SANS; g.fillText('我的 2027 羊愿 · ' + CONFIG.slogan, W / 2, H - 150);
+  if (CONFIG.siteUrl) QR.draw(g, CONFIG.siteUrl, 70, H - 70 - 150, 150, '#111');
+  return c;
+}
+
+
+/* ================= 羊愿墙（自动识别：有后端 → 多人模式；没有 → 本机模式） ================= */
+const Wall = (() => {
+  const BAD = ['傻逼', '妈的', '他妈', '去死', '操你', '赌博', '色情', '裸聊', '毒品', '冰毒', '大麻', '枪支', '买凶', '代开发票', '刷单', '兼职加微', '贷款秒批', '翻墙', '炸弹', '自杀', '约炮', '博彩', '假证'];
+  const SEED = [
+    { t: '愿家人平安健康，愿自己勇敢一点。', n: '小满', h: 52, l: 23 },
+    { t: '2027，想去看一次海，想养一只猫。', n: '阿绵', h: 47, l: 31 },
+    { t: '愿工作顺利，工资羊眉吐气地涨。', n: '打工人小杨', h: 41, l: 58 },
+    { t: '希望奶奶的身体好起来，我们再一起过年。', n: '木木', h: 38, l: 72 },
+    { t: '考研上岸！三羊开泰！', n: '追光的羊', h: 35, l: 44 },
+    { t: '愿世界温柔以待，也愿我不再内耗。', n: '晚风', h: 30, l: 39 },
+    { t: '脱单！喜气羊羊！', n: '一只单身羊', h: 26, l: 66 },
+    { t: '愿2027的每一天，都有小事值得开心。', n: '栗子', h: 22, l: 28 },
+    { t: '带爸妈去旅行一次。', n: '阿远', h: 19, l: 35 },
+    { t: '愿我写的东西，能照亮一个人。', n: '灯下', h: 15, l: 41 },
+    { t: '身体健康，羊帆起航，去更大的世界。', n: '小舟', h: 11, l: 27 },
+    { t: '存钱成功，早睡早起。', n: '想早睡的羊', h: 6, l: 19 }
+  ];
+  const KEY = 'yl_wishes', LIKED = 'yl_liked', LIKED_SVR = 'yl_liked_server';
+  let wishes = store.get(KEY, []);
+  if (!Array.isArray(wishes)) wishes = [];
+  const likedLocal = new Set(store.get(LIKED, [])), likedServer = new Set(store.get(LIKED_SVR, []));
+  let mode = 'local', serverWishes = [], submitting = false, connecting = true;
+  const KEY_MINE = 'yl_mine';
+  let mine = store.get(KEY_MINE, {});
+  if (!mine || typeof mine !== 'object' || Array.isArray(mine)) mine = {};
+  const wall = $('#wall'), ta = $('#wishText'), nameEl = $('#wishName'), form = $('#wishForm');
+  const API = 'api/wishes';
+
+  function seeds(){
+    return SEED.map((s, i) => ({ id: 'seed' + i, t: s.t, n: s.n, ts: Date.now() - s.h * 3600e3, base: s.l }));
+  }
+  function fromServer(w){ return { id: w.id, t: w.text, n: w.name, ts: w.createdAt, base: w.likes }; }
+  function list(){
+    if (mode === 'server') return serverWishes.map(fromServer);
+    return wishes.slice().sort((a, b) => b.ts - a.ts).concat(seeds());
+  }
+  function check(text){
+    const t = text.replace(/\s+/g, '');
+    if (!t) return '先写点什么吧';
+    if (/(https?:\/\/|www\.)/i.test(text) || /\d{7,}/.test(text)) return '不要填写链接或联系方式哦';
+    for (const w of BAD) if (t.indexOf(w) >= 0) return '这条愿望不太适合上墙，换个说法试试吧';
+    return null;
+  }
+  function ago(ts){
+    const m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return '刚刚';
+    if (m < 60) return m + ' 分钟前';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + ' 小时前';
+    return Math.floor(h / 24) + ' 天前';
+  }
+  function renderLike(btn, w){
+    const on = mode === 'server' ? likedServer.has(w.id) : likedLocal.has(w.id);
+    const n = mode === 'server' ? (w.base || 0) : (w.base || 0) + (on ? 1 : 0);
+    btn.classList.toggle('on', on);
+    btn.textContent = '✦ ' + n;
+    btn.title = on ? '已点亮' : '点亮这个愿望';
+  }
+  function isOwn(w){ return mode === 'server' ? !!mine[w.id] : wishes.some(x => x.id === w.id); }
+  function mini(label, title, fn){ const b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.title = title; b.textContent = label; b.addEventListener('click', fn); return b; }
+  function editUI(w, c){
+    c.innerHTML = '';
+    const box = document.createElement('div'); box.className = 'edit-box';
+    const ta2 = document.createElement('textarea'); ta2.maxLength = 40; ta2.value = w.t;
+    const nm = document.createElement('input'); nm.type = 'text'; nm.maxLength = 12; nm.value = w.n || ''; nm.placeholder = '署名（留空则匿名）'; nm.style.marginTop = '8px';
+    const row = document.createElement('div'); row.className = 'row';
+    const saveBtn = document.createElement('button'); saveBtn.type = 'button'; saveBtn.className = 'btn sm'; saveBtn.textContent = '保存'; saveBtn.addEventListener('click', () => saveEdit(w, ta2.value, nm.value)); row.appendChild(saveBtn);
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'btn ghost sm'; cancel.textContent = '取消'; cancel.addEventListener('click', render); row.appendChild(cancel);
+    box.appendChild(ta2); box.appendChild(nm); box.appendChild(row); c.appendChild(box);
+    ta2.focus();
+  }
+  async function saveEdit(w, text, name){
+    text = (text || '').replace(/\s+/g, ' ').trim(); name = (name || '').trim();
+    const err = check(text);
+    if (err) return toast(err);
+    if (mode === 'server'){
+      const r = await getJSON(API + '/' + encodeURIComponent(w.id), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, name, key: mine[w.id] }) });
+      if (!r.ok || !r.j || !r.j.ok) return toast((r.j && r.j.error) || '保存失败，请稍后再试');
+      await refresh();
+      toast(r.j.pending ? '已保存，审核通过后会更新到墙上' : '已更新你的羊愿');
+    } else {
+      const x = wishes.find(v => v.id === w.id);
+      if (x){ x.t = text; x.n = name; store.set(KEY, wishes); }
+      render();
+      toast('已更新你的羊愿');
+    }
+  }
+  async function removeOwn(w){
+    if (!confirm('删除这条羊愿？')) return;
+    if (mode === 'server'){
+      const r = await getJSON(API + '/' + encodeURIComponent(w.id) + '?key=' + encodeURIComponent(mine[w.id] || ''), { method: 'DELETE' });
+      if (!r.ok || !r.j || !r.j.ok) return toast((r.j && r.j.error) || '删除失败，请稍后再试');
+      delete mine[w.id]; store.set(KEY_MINE, mine);
+      await refresh();
+    } else {
+      wishes = wishes.filter(x => x.id !== w.id); store.set(KEY, wishes); render();
+    }
+    toast('已删除');
+  }
+  function card(w){
+    const c = document.createElement('div'); c.className = 'wcard'; c.dataset.id = w.id;
+    const txt = document.createElement('p'); txt.className = 'txt'; txt.textContent = w.t; c.appendChild(txt);
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const who = document.createElement('span'); who.className = 'who'; who.textContent = (w.n || '一只匿名羊') + ' · ' + ago(w.ts); meta.appendChild(who);
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const like = document.createElement('button'); like.type = 'button'; like.className = 'like'; renderLike(like, w);
+    like.addEventListener('click', () => {
+      if (mode === 'server') return likeServer(w.id, like, w);
+      if (likedLocal.has(w.id)) likedLocal.delete(w.id); else likedLocal.add(w.id);
+      store.set(LIKED, Array.from(likedLocal)); renderLike(like, w);
+    });
+    const save = document.createElement('button'); save.type = 'button'; save.className = 'mini'; save.title = '生成愿望卡片'; save.textContent = '⤓';
+    save.addEventListener('click', () => showImage(wishCard({ t: w.t, n: w.n }), '羊光2027-羊愿卡.png'));
+    acts.appendChild(like); acts.appendChild(save);
+    if (isOwn(w)){
+      acts.appendChild(mini('✎', '编辑我的羊愿', () => editUI(w, c)));
+      acts.appendChild(mini('✕', '删除我的羊愿', () => removeOwn(w)));
+    }
+    meta.appendChild(acts); c.appendChild(meta);
+    return c;
+  }
+  function render(){
+    wall.innerHTML = '';
+    const l = list();
+    if (!l.length){
+      const empty = document.createElement('div'); empty.className = 'sign-empty';
+      empty.appendChild(document.createElement('b')).textContent = '墙上还没有羊愿';
+      empty.appendChild(document.createTextNode('写下第一句，让大家看到你的 2027'));
+      wall.appendChild(empty);
+    }
+    for (const w of l) wall.appendChild(card(w));
+    badge();
+  }
+  function badge(){
+    const el = $('#wallMode');
+    if (connecting){
+      el.className = 'wall-mode';
+      el.innerHTML = '<i></i>正在连接羊愿墙…';
+    } else if (mode === 'server'){
+      el.className = 'wall-mode on';
+      el.innerHTML = '<i></i>多人羊愿墙 · 已连接服务器 · 来自大家的 <b>' + serverWishes.length + '</b> 个羊愿 · 每 30 秒自动刷新';
+    } else {
+      el.className = 'wall-mode';
+      el.innerHTML = '<i></i>本机模式 · 愿望只保存在你的浏览器里，别人看不到 · 部署带服务器的版本后即可多人留言';
+    }
+    $('#wallCount').textContent = mode === 'server' ? '' : '共 ' + list().length + ' 条，其中 ' + SEED.length + ' 条为预置愿望，' + wishes.length + ' 条来自这台设备';
+    $('#btnRefreshWish').hidden = mode !== 'server';
+  }
+
+  /* ---- 服务器接口 ---- */
+  async function getJSON(url, opts){
+    const r = await fetch(url, Object.assign({ cache: 'no-store' }, opts || {}));
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    return { status: r.status, ok: r.ok, j };
+  }
+  async function connect(){
+    try {
+      if (location.protocol === 'file:') return; // 本地直接打开没有服务器，不探测
+      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 3000);
+      const r = await getJSON(API + '?limit=100', { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!r.ok || !r.j || !r.j.ok || r.j.app !== 'yanglight2027') return;
+      mode = 'server'; serverWishes = r.j.wishes || [];
+      render();
+      Live.notices(r.j.notices); Live.renderStats(r.j.stats); Live.ping();
+      Sign.loadServer();
+      setInterval(refresh, 30000);
+    } catch (e) { /* 没有后端（静态托管），保持本机模式 */ }
+    finally { connecting = false; badge(); }
+  }
+  async function refresh(){
+    if (mode !== 'server') return false;
+    try {
+      const r = await getJSON(API + '?limit=100');
+      if (r.ok && r.j && r.j.ok){ serverWishes = r.j.wishes || []; render(); Live.notices(r.j.notices); Live.renderStats(r.j.stats); return true; }
+    } catch (e) {}
+    return false;
+  }
+  async function likeServer(id, btn, w){
+    if (likedServer.has(id)) return;
+    btn.disabled = true;
+    try {
+      const r = await getJSON(API + '/' + encodeURIComponent(id) + '/like', { method: 'POST' });
+      if (r.ok && r.j && r.j.ok){
+        likedServer.add(id); store.set(LIKED_SVR, Array.from(likedServer));
+        w.base = r.j.wish.likes; renderLike(btn, w);
+      } else toast((r.j && r.j.error) || '点亮失败，请稍后再试');
+    } catch (e) { toast('网络不稳定，请稍后再试'); }
+    btn.disabled = false;
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (submitting) return;
+    const text = ta.value.replace(/\s+/g, ' ').trim(), name = nameEl.value.trim();
+    const err = check(text);
+    if (err) return toast(err);
+    if (mode === 'server'){
+      const btn = form.querySelector('button[type=submit]');
+      submitting = true; btn.disabled = true;
+      try {
+        const r = await getJSON(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, name }) });
+        if (!r.ok || !r.j || !r.j.ok){ toast((r.j && r.j.error) || '发送失败，请稍后再试'); return; }
+        ta.value = '';
+        if (r.j.wish && r.j.wish.key){ mine[r.j.wish.id] = r.j.wish.key; store.set(KEY_MINE, mine); }
+        if (r.j.pending){ toast('羊愿已提交，审核通过后会出现在墙上'); }
+        else {
+          await refresh();
+          toast('羊愿已挂上多人墙 ✨');
+          Sky.launch('shape', '羊');
+          showImage(wishCard({ t: text, n: name }), '羊光2027-羊愿卡.png');
+        }
+      } catch (e2) { toast('网络不稳定，愿望没发出去，请稍后再试'); }
+      finally { submitting = false; btn.disabled = false; }
+      return;
+    }
+    const w = { id: 'w_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: text, n: name, ts: Date.now(), base: 0 };
+    wishes.unshift(w); store.set(KEY, wishes); render();
+    ta.value = '';
+    const first = wall.firstElementChild; if (first) first.classList.add('new');
+    Sky.launch('shape', '羊');
+    toast('羊愿已挂上墙 ✨');
+    showImage(wishCard(w), '羊光2027-羊愿卡.png');
+  });
+  $('#lightRandom').addEventListener('click', async () => {
+    const l = list();
+    if (!l.length) return toast('墙上还没有愿望，先写一个吧');
+    const isLiked = w => mode === 'server' ? likedServer.has(w.id) : likedLocal.has(w.id);
+    const pool = l.filter(w => !isLiked(w));
+    const w = (pool.length ? pool : l)[(Math.random() * (pool.length || l.length)) | 0];
+    const c = wall.querySelector('.wcard[data-id="' + w.id + '"]');
+    $$('.wcard.lit', wall).forEach(x => x.classList.remove('lit'));
+    if (c){
+      c.classList.add('lit');
+      c.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    }
+    if (pool.length){
+      if (mode === 'server'){ if (c) await likeServer(w.id, c.querySelector('.like'), w); }
+      else { likedLocal.add(w.id); store.set(LIKED, Array.from(likedLocal)); if (c) renderLike(c.querySelector('.like'), w); }
+    }
+    const txt = w.t;
+    toast((pool.length ? '点亮了：' : '都点亮过啦，再闪一下：') + (txt.length > 18 ? txt.slice(0, 18) + '…' : txt));
+    setTimeout(() => { if (c) c.classList.remove('lit'); }, 4000);
+  });
+  $('#btnRefreshWish').addEventListener('click', async () => { if (await refresh()) toast('已更新'); else toast('暂时连不上服务器'); });
+
+  render();
+  connect();
+  return { check, render, refresh, connect, count: () => list().length, local: () => wishes.length, mode: () => mode, serverList: () => serverWishes, isOwn };
+})();
+
+
+/* ================= 羊年签数据（第 1-54 支） =================
+   每支：[签名, 等级, 签诗1, 签诗2, 签诗3, 签诗4, 解签, 宜, 忌]；幸运色、数字、签号由下方统一生成 */
+const STICKS_RAW = [
+  ['羊光签', '上上签', '一缕羊光破晓来', '千山万水次第开', '心存善念行好事', '自有春风扑面回', '新的一年光明在前，保持温暖与善意，好运会接连到来。', '早起看一次日出', '熬夜、内耗'],
+  ['三羊开泰签', '上上签', '三羊开泰岁华新', '冬尽春回万象妍', '旧岁辛勤皆化土', '新枝已发待时贤', '否极泰来，过去一年的积累会开始结果。', '启动搁置的计划', '犹豫不决'],
+  ['暖羊签', '上签', '冬日暖羊羊', '炉火照夜长', '有朋远方来', '笑语满厅堂', '2027 的关键词是温暖，多陪伴家人朋友，你也会被治愈。', '回家吃饭、约老友', '独自硬扛'],
+  ['羊帆签', '上签', '羊帆一张出海去', '长风万里送行舟', '莫问前程多险阻', '潮头自有弄潮人', '新的旅程即将开启，行动比等待更重要。', '出发、学一门新技能', '拖延'],
+  ['喜气羊羊签', '上上签', '喜气羊羊入新年', '红灯高挂福临门', '家家户户笑声起', '岁岁平安胜旧年', '喜事将近，家里或身边的好消息会带来好运。', '贴福字、送出祝福', '说不吉利的话'],
+  ['羊眉吐气签', '上签', '羊眉吐气展新颜', '旧日阴霾一扫空', '莫道前路多风雨', '雨过天晴见彩虹', '憋了很久的那件事会迎来转机，挺直腰杆。', '表达自己、争取机会', '妄自菲薄'],
+  ['羊光大道签', '上签', '羊光大道直如弦', '脚下生风不畏难', '行到水穷坐看云', '云起之处是青山', '路会越走越宽，别怕绕远。', '散步、短途旅行', '钻牛角尖'],
+  ['未羊可期签', '上签', '未羊可期岁月长', '一步一印向朝阳', '今朝种下小心愿', '来日花开满院香', '你种下的小愿望，会在这一年里发芽。', '写下目标、坚持打卡', '三分钟热度'],
+  ['羊羊得意签', '上上签', '羊羊得意春风里', '绿草如茵花满蹊', '旧友重逢新友聚', '一年好事喜相随', '人缘旺，聚会与合作会带来新的机会。', '主动联系朋友', '闭门造车'],
+  ['亡羊补牢签', '上签', '亡羊补牢犹未晚', '船到桥头自然直', '回望来路修正道', '来年稳稳向前行', '提醒你把今年的小遗憾补上，2027 会走得更稳。', '复盘、整理房间', '逃避问题'],
+  ['羚羊挂角签', '上签', '羚羊挂角夜无痕', '灵感如泉不染尘', '放下执念天地宽', '妙手偶得自然成', '灵感会在放松的时候到来，别把自己逼太紧。', '发呆、散步、创作', '逼自己太紧'],
+  ['羊光万丈签', '上上签', '羊光万丈破云开', '前路坦荡任君行', '今夜许下心中愿', '明朝花好月更明', '能量满满的一年，大胆一点。', '大胆尝试、公开表达', '自我怀疑'],
+  ['羊光满面签', '上上签', '羊光满面笑颜开', '喜事连连入门来', '一年四季身康健', '笑声常伴福常在', '气色好、状态好，笑容会帮你把好事吸引过来。', '早睡早起、多笑一笑', '愁眉苦脸'],
+  ['名羊四海签', '上上签', '名羊四海正当时', '磨剑十年锋未迟', '一朝登台开口唱', '万里春风皆相知', '你的努力会被更多人看见，别怕站到台前。', '展示作品、接受表扬', '藏起自己的成果'],
+  ['羊光正好签', '上签', '羊光正好微风轻', '不慌不忙慢慢行', '万物有时花有信', '静候枝头春意生', '不用急着追赶别人，你的节奏刚刚好。', '按自己的节奏做事', '和别人比较'],
+  ['羊光普照签', '上上签', '羊光普照万家暖', '冰消雪化水潺潺', '旧年不快随风散', '新岁福来人平安', '新的一年暖意融融，家里家外都会顺心。', '给家人做一顿饭', '把烦恼憋在心里'],
+  ['羊帆远航签', '上签', '羊帆远航向天边', '风顺浪平月正圆', '心中有梦不惧远', '千里归来仍少年', '去远方闯一闯吧，无论走多远，家都在身后。', '旅行、外出学习', '畏首畏尾'],
+  ['得意羊羊签', '上上签', '得意羊羊过新年', '心花怒放笑开颜', '东风送来好消息', '万事顺遂胜从前', '心情一好，事情也会跟着顺，放心大胆去高兴。', '给自己一点奖励', '觉得自己不配'],
+  ['羊洋大观签', '上签', '羊洋大观眼底收', '万千气象入心头', '走出门去看天地', '胸怀一阔少烦忧', '多去看看更大的世界，眼界宽了，烦恼就小了。', '看展、读书、旅行', '困在信息茧房'],
+  ['羊洋洒洒签', '上签', '羊洋洒洒笔生风', '下笔千言气如虹', '胸中丘壑皆成字', '一纸文章万事通', '思路通畅，写作、汇报、表达都会很顺利。', '写作、做笔记', '不敢下笔'],
+  ['羊春白雪签', '上上签', '羊春白雪满庭芳', '高山流水韵悠长', '知音不在多与少', '一曲清歌慰衷肠', '你会遇到懂你的人，爱好和才华也有人欣赏。', '分享自己的爱好', '觉得没人懂自己'],
+  ['羊光明媚签', '上上签', '羊光明媚满窗前', '鸟语花香入梦甜', '一觉醒来精神爽', '好运就在这一天', '状态在线的日子会越来越多，好心情带来好运气。', '开窗透气、晒太阳', '刷手机到半夜'],
+  ['羊到成功签', '上上签', '羊到成功万事兴', '旗开得胜步步升', '去年许愿今年应', '喜气盈门福满庭', '新的一年做事顺利，想要的答案会陆续到来。', '开启新项目', '临阵退缩'],
+  ['五羊献瑞签', '上上签', '五羊献瑞到门前', '衔来金穗贺新年', '五谷丰登家中暖', '老幼平安笑语连', '衣食无忧、家人平安，是最踏实的好运。', '给家里添一件新东西', '浪费粮食'],
+  ['羔羊跪乳签', '上上签', '羔羊跪乳谢亲恩', '寸草心头念三春', '一句问候一声暖', '常伴爸妈度晨昏', '家人是你最大的福气，多陪伴、多问候。', '给爸妈打个电话', '嫌爸妈唠叨'],
+  ['羊羔美酒签', '上上签', '羊羔美酒庆丰年', '围炉夜话笑语连', '朋友满座情意重', '一杯敬给好明天', '2027 不缺热闹，会有很多值得庆祝的时刻。', '约朋友吃顿好的', '一个人闷着'],
+  ['羊毫生花签', '上签', '羊毫落纸自生花', '字里行间有烟霞', '勤学苦练终有报', '他日文章天下夸', '学习和创作会出成果，坚持练下去就对了。', '练字、写作', '半途而废'],
+  ['羊光心情签', '上签', '羊光心情万里晴', '乌云散尽月分明', '烦恼本是匆匆客', '留盏心灯照前程', '心态放晴，事情就会跟着变顺。', '做一件让自己开心的小事', '反复回想不开心的事'],
+  ['羊光少年签', '上上签', '羊光少年意气扬', '不怕山高路又长', '胸中有梦眼有光', '何惧秋来一夜霜', '保持少年气，敢想敢做，这一年会很有劲。', '尝试一件新事物', '说“我不行”'],
+  ['五福临门签', '上上签', '五福临门瑞气开', '平安富贵一齐来', '好德人家添善果', '岁岁年年福常在', '平安、健康、富足和好心态都会在你家落座。', '日行一小善', '占小便宜'],
+  ['吉星高照签', '上上签', '吉星高照福星临', '是非散去贵人近', '出门处处逢相助', '好运一年贵如金', '关键时刻总有人帮你，今年贵人运很旺。', '主动请教前辈', '单打独斗'],
+  ['鸿运当头签', '上上签', '鸿运当头喜气扬', '财源滚滚入宅堂', '旧岁艰辛随风去', '新春万事皆荣昌', '运势正旺，放手去做，收获会超出预期。', '大胆争取机会', '犹豫观望'],
+  ['心想事成签', '上上签', '心想事成并不难', '一心一意往前看', '功夫下在平日里', '水到渠成笑开颜', '你心里那件事成的概率很大，踏实做就好。', '把大目标拆成小步骤', '三天打鱼两天晒网'],
+  ['万事胜意签', '上上签', '万事胜意胜从前', '家和业顺人平安', '好事比想多一件', '烦恼比去少一半', '新的一年会比你想的更好一点。', '把期待写下来', '过度担忧'],
+  ['平安喜乐签', '上上签', '平安喜乐是根基', '无灾无难好运随', '一家老小皆安好', '胜过金银堆满地', '平安是最大的福气，今年家里会很安稳。', '检查家里的安全细节', '疲劳驾驶、熬夜'],
+  ['事事顺遂签', '上签', '事事顺遂路路通', '条条大道向春风', '认真做事天不负', '一年好运在手中', '做事会顺畅很多，认真的人不会被辜负。', '做完手头的事再开新的', '半途而废'],
+  ['前程似锦签', '上上签', '前程似锦步步高', '山高水远任逍遥', '莫愁前路风和雨', '雨后彩虹分外娇', '事业、学业都在上升期，往前走就是了。', '制定一份年度规划', '原地打转'],
+  ['步步高升签', '上上签', '步步高升节节高', '芝麻开花乐陶陶', '辛勤耕耘终有报', '春风得意在今朝', '付出会被看见，升职、加薪、进步都在路上。', '主动汇报成果', '埋头不吭声'],
+  ['财源广进签', '上上签', '财源广进喜洋洋', '生意兴隆人安康', '一年更比一年好', '金银满屋粮满仓', '收入稳中有升，勤俭的人财路更宽。', '记账、储蓄', '冲动消费'],
+  ['金榜题名签', '上上签', '金榜题名天下知', '十年寒窗不负师', '笔下有神心有底', '一举成名正当时', '考试、升学、面试都会有好结果。', '认真备考、好好睡觉', '考前焦虑内耗'],
+  ['花开富贵签', '上上签', '花开富贵满园春', '蝶舞蜂飞景色新', '家运昌隆人兴旺', '好事成双喜临门', '家运和人气都在往上走，喜事成双。', '给家里添一盆花', '冷落了身边人'],
+  ['竹报平安签', '上签', '竹报平安信一来', '家中老少笑开怀', '青竹节节向上长', '日子红火花盛开', '远方会有好消息传来，家里人都平安。', '给远方的亲友报个平安', '忘了给家里报平安'],
+  ['岁岁安然签', '上签', '岁岁安然福绵长', '平平淡淡是真章', '一粥一饭皆滋味', '一朝一暮皆安详', '平淡就是福气，今年的日子安稳踏实。', '好好吃饭、好好睡觉', '折腾自己'],
+  ['春风得意签', '上上签', '春风得意喜盈眉', '万事顺心好运随', '一元复始开新局', '春到人间花满枝', '状态回来了，做啥都顺手。', '开启新年第一件事', '回头纠结旧事'],
+  ['否极泰来签', '上签', '否极泰来运转时', '冬去春来花满枝', '莫叹前路多坎坷', '风雨过后见虹霓', '最难的日子已经过去，接下来是上坡。', '相信自己再撑一下', '自我否定'],
+  ['柳暗花明签', '上签', '柳暗花明路一条', '转过山脚见小桥', '莫愁前方无去路', '转个弯来景色好', '看似卡住的事，换个角度就有解。', '换个方法再试一次', '一条路走到黑'],
+  ['水到渠成签', '上签', '水到渠成不须忙', '瓜熟蒂落自然香', '时辰一到花自开', '何须日夜守花旁', '该来的会在对的时候来，不必催。', '耐心等待、做好准备', '焦虑催促'],
+  ['守得云开签', '上签', '守得云开见月明', '寒冬过后是春晴', '坚持二字最难得', '走过泥泞是前程', '再坚持一下，你等的那个结果快来了。', '再坚持一下', '最后一刻放弃'],
+  ['苦尽甘来签', '上签', '苦尽甘来日子甜', '从此再无愁与烦', '回头看看来时路', '都成故事与笑谈', '吃过的苦都会变成故事和底气。', '回顾自己撑过的日子', '觉得自己白努力了'],
+  ['雨过天晴签', '上签', '雨过天晴云自开', '一道彩虹跨山来', '风雨过后天更蓝', '好事成双福满怀', '心情和事情都会一起放晴。', '雨后出门走走', '记挂着旧的委屈'],
+  ['云开月明签', '上签', '云开月明夜色清', '星河灿烂伴君行', '心中块垒随云散', '照见前程万里晴', '迷雾散去，方向会变得清楚。', '把纠结的事写下来', '胡思乱想'],
+  ['一帆风顺签', '上上签', '一帆风顺过千山', '浪静风平好行船', '此去前程无限好', '春风送暖到人间', '今年做事阻力小，很多事会一路绿灯。', '出发、动身', '想太多而不动'],
+  ['六六大顺签', '上上签', '六六大顺福星照', '家和业顺人欢笑', '东西南北皆逢利', '春夏秋冬都逍遥', '一年四季、四方八面都顺，心情也顺。', '保持好脾气', '为小事动气'],
+  ['好梦成真签', '上上签', '好梦成真在今朝', '昨日理想今日苗', '用心浇灌勤培育', '他日参天入云霄', '你夜里想的那件事，有实现的机会。', '把梦想写下来、说出来', '觉得梦想太远']
+];
+
+
+/* ================= 羊年签数据（第 55-108 支） ================= */
+STICKS_RAW.push(
+  ['好运连连签', '上上签', '好运连连喜事多', '好似春江水连波', '东边收成西边熟', '岁岁年年乐呵呵', '好事会接连发生，一件接一件。', '多出门走走', '宅着不动'],
+  ['喜从天降签', '上上签', '喜从天降到你家', '满屋开满幸福花', '意外之喜常常有', '平安健康乐无涯', '会有意外之喜，可能是一份礼物、一个消息或一次相遇。', '多回应朋友的邀约', '拒绝所有邀约'],
+  ['双喜临门签', '上上签', '双喜临门喜成双', '好事一桩又一桩', '旧岁烦恼全抛去', '新春福气堆满仓', '好事不止一件，可能同时到来。', '和家人分享好消息', '独自高兴'],
+  ['皆大欢喜签', '上上签', '皆大欢喜满堂春', '老少同乐笑语频', '一家和气一门旺', '四季平安百事顺', '大家都好才是真的好，今年身边人都会开心。', '组织一次聚会', '计较小事'],
+  ['阖家幸福签', '上上签', '阖家幸福庆团圆', '一家老小笑开颜', '粗茶淡饭有滋味', '平安健康胜神仙', '家人齐整、健康平安，就是今年最大的福气。', '回家吃顿团圆饭', '把坏情绪带回家'],
+  ['家和万事兴签', '上上签', '家和万事自然兴', '屋里屋外暖如春', '你敬我来我让你', '平淡日子胜黄金', '家庭和睦是好运的根，多包容、多体谅。', '主动做一次家务', '和家人争输赢'],
+  ['平步青云签', '上上签', '平步青云上九重', '扶摇直上快哉风', '十年功夫今日见', '大鹏展翅正飞腾', '事业会有一次明显的跃升，机会来了要接住。', '准备好简历和作品', '机会来了犹豫'],
+  ['鹏程万里签', '上上签', '鹏程万里任翱翔', '天高海阔好飞扬', '心怀壮志脚下实', '一路高歌向朝阳', '舞台会变大，去更远的地方发光。', '报名一个更大的目标', '把自己看小'],
+  ['大展宏图签', '上上签', '大展宏图正当年', '胸中丘壑万千般', '蓝图绘在心中去', '脚踏实地路自宽', '今年适合做大事，把想法落地。', '把想法写成计划', '纸上谈兵'],
+  ['独占鳌头签', '上上签', '独占鳌头志气高', '千锤百炼出宝刀', '今朝试锋芒正利', '榜上有名乐陶陶', '你会在某件事上拔得头筹。', '磨炼自己的看家本领', '临场慌乱'],
+  ['鱼跃龙门签', '上上签', '鱼跃龙门一跳高', '风云际会看今朝', '跃过便是一片海', '天高水阔任逍遥', '一个重要的门槛，今年能跨过去。', '认真准备关键考试或面试', '关键时刻松懈'],
+  ['百尺竿头签', '上签', '百尺竿头再上楼', '天外有天景色幽', '谦虚二字记心上', '更进一步不言休', '已经很好了，还能更好，别停下。', '再精进一点', '自满松劲'],
+  ['芝麻开花签', '上签', '芝麻开花节节高', '小日子啊乐淘淘', '今天好比昨天好', '明天更比今天好', '日子会一天比一天好，小步不停。', '每天进步一点点', '指望一夜暴富'],
+  ['五谷丰登签', '上上签', '五谷丰登仓廪实', '瓜果飘香满园枝', '辛勤换来好年景', '春种秋收皆有时', '付出会有实打实的回报，日子充实。', '踏实做事', '急功近利'],
+  ['风调雨顺签', '上上签', '风调雨顺好年头', '田里庄稼绿油油', '天时地利人勤奋', '秋来满仓大丰收', '天时地利都站在你这边，努力会更有效果。', '顺着节奏做事', '逆势硬扛'],
+  ['人寿年丰签', '上上签', '人寿年丰福寿长', '老人康健小儿壮', '一家老小皆无恙', '胜过金玉堆满堂', '家里老人健康、孩子茁壮，就是丰年。', '陪长辈做一次体检', '忽视家人健康'],
+  ['福寿安康签', '上上签', '福寿安康岁月宁', '无病无痛一身轻', '早起活动早入睡', '粗茶淡饭也精神', '身体会给你好消息，注意作息就更好。', '规律作息、适量运动', '熬夜'],
+  ['身体康泰签', '上签', '身体康泰是本钱', '精神饱满干劲添', '莫把熬夜当习惯', '早睡早起赛神仙', '健康是今年最大的本钱，别透支它。', '十一点前睡觉', '用咖啡硬撑'],
+  ['金玉良缘签', '上上签', '金玉良缘一线牵', '有缘千里来相见', '今朝牵手莫错过', '白首偕老共婵娟', '感情会有进展，单身的人可能遇到心动的人。', '主动表达心意', '等对方先开口'],
+  ['百年好合签', '上上签', '百年好合永同心', '相濡以沫情意深', '平淡日子皆有味', '相伴一生不离分', '感情稳定，彼此体谅，会越来越好。', '多说一句谢谢', '翻旧账'],
+  ['心心相印签', '上签', '心心相印两相知', '一眼便懂彼此意', '有话直说常沟通', '情意越久越相宜', '懂你的人会一直懂你，沟通顺畅。', '有话直说', '让对方猜'],
+  ['故人重逢签', '上签', '故人重逢喜相逢', '把酒言欢忆旧容', '岁月不改真情在', '一声老友暖心中', '会和老朋友重逢，旧情谊会带来新机会。', '联系一位老朋友', '忘了老朋友'],
+  ['高朋满座签', '上签', '高朋满座笑语喧', '贵人相助在身边', '以诚待人缘自广', '朋友多了路自宽', '人缘旺，朋友会给你带来助力。', '真诚待人', '算计得失'],
+  ['贵人相助签', '上上签', '贵人相助路路通', '雪中送炭情意重', '记得回头拉一把', '善意流转善果丰', '关键时刻有人拉你一把，你也会成为别人的贵人。', '帮别人一个小忙', '过河拆桥'],
+  ['良师益友签', '上签', '良师益友在身旁', '一灯能照夜路长', '多学多问多请教', '少走弯路心里亮', '会遇到带你、教你的人，多请教。', '主动请教前辈', '不好意思开口问'],
+  ['学业有成签', '上上签', '学业有成功夫深', '铁杵磨成绣花针', '勤学苦练终有果', '金秋硕果满园林', '学习会有明显进步，努力看得见。', '制定学习计划', '边学边玩手机'],
+  ['逢考必过签', '上上签', '逢考必过心不慌', '平时用功是良方', '笔下生花如有神', '榜上有名美名扬', '考试运不错，加上平时的努力，稳了。', '考前睡个好觉', '考前开夜车'],
+  ['考研上岸签', '上上签', '考研上岸梦成真', '寒窗苦读不负人', '一盏台灯陪长夜', '终等到花开时分', '坚持到最后的你，会等到想要的结果。', '保持节奏、相信自己', '临考前自我怀疑'],
+  ['旗开得胜签', '上上签', '旗开得胜第一仗', '开门见红喜洋洋', '一年有个好开头', '事事顺利有希望', '新年开门红，第一件事就会很顺。', '新年先做最有把握的事', '开年就拖延'],
+  ['升职加薪签', '上上签', '升职加薪喜事临', '付出终有回报音', '用心做事被看见', '好运来了笑吟吟', '工作上的努力会被认可，待遇有望提升。', '主动争取表现机会', '不敢谈待遇'],
+  ['生意兴隆签', '上上签', '生意兴隆客自来', '童叟无欺好招牌', '诚信经营路自广', '财源滚滚福满怀', '生意或项目会越来越旺，诚信是最好的招牌。', '把服务和口碑做实', '缺斤短两'],
+  ['财源滚滚签', '上上签', '财源滚滚似春潮', '一浪更比一浪高', '勤劳智慧两相配', '日子红火乐逍遥', '财运不错，勤劳加巧干会更好。', '开拓新的收入来源', '贪快钱'],
+  ['招财进宝签', '上上签', '招财进宝到我家', '聚宝盆里开金花', '双手勤劳生财道', '和气生财福无涯', '正财稳、偏财有，和气最能生财。', '和气待人', '斤斤计较'],
+  ['细水长流签', '上签', '细水长流汇成河', '点点滴滴不算多', '日复一日不间断', '终成大海起浪波', '小的坚持会积累成大的成果。', '每天存一点、学一点', '指望一口吃成胖子'],
+  ['开源节流签', '上签', '开源节流有打算', '一年下来有余钱', '手中有粮心不慌', '从容过好每一天', '理财有方，年底会有结余，心里更踏实。', '做一份预算', '月光'],
+  ['破茧成蝶签', '上上签', '破茧成蝶振翅飞', '从前种种皆不悔', '蜕去束缚见新我', '万紫千红任我追', '你会完成一次蜕变，成为更好的自己。', '放下一个旧的束缚', '抓着过去不放'],
+  ['脱胎换骨签', '上签', '脱胎换骨换新颜', '旧我已随流水远', '从今从头再出发', '天高海阔好行船', '你会告别一段旧状态，整个人焕然一新。', '换个新形象、新环境', '沉溺过去'],
+  ['焕然一新签', '上签', '焕然一新迎新年', '扫去尘灰换新颜', '屋里屋外都清爽', '心情也似艳阳天', '新气象从收拾开始，环境一新心情也新。', '大扫除、断舍离', '留着没用的旧物'],
+  ['日新月异签', '上签', '日新月异景色新', '抬眼又是一番春', '肯开始就不算晚', '每天都是新早晨', '一切都在变好，什么时候开始都不晚。', '从今天开始一件事', '觉得太晚了'],
+  ['妙笔生花签', '上签', '妙笔生花思如泉', '笔下锦绣自成篇', '多读多写多琢磨', '他日文章众口传', '灵感与表达力都在线，写东西会很顺。', '多读多写', '灵感来了不记'],
+  ['灵感涌现签', '上签', '灵感如泉涌不停', '文思一动笔自灵', '灵感不在苦思里', '放松时刻自然明', '越放松，灵感越容易来。', '散步、听音乐', '死磕'],
+  ['匠心独运签', '上签', '匠心独运细细磨', '不急不躁不贪多', '一门深入做到底', '时间自有好结果', '深耕一件事，时间会给你回报。', '把一件事做深做透', '什么都想做'],
+  ['炉火纯青签', '上签', '炉火纯青技艺成', '千锤百炼始成形', '日复一日勤练习', '水滴石穿见真功', '你的专业能力会再上一个台阶。', '刻意练习', '停留在舒适区'],
+  ['水滴石穿签', '上签', '水滴石穿一点功', '绳锯木断贵有恒', '不怕慢来只怕站', '坚持到底见彩虹', '慢没关系，别停就好。', '每天做一点点', '中途放弃'],
+  ['勤能补拙签', '上签', '勤能补拙是真言', '一分辛苦一分甜', '起点低点不要紧', '肯下功夫终领先', '不怕起点低，肯下功夫就能追上。', '用笨办法先做起来', '自认不行'],
+  ['玉汝于成签', '上签', '玉汝于成路虽长', '风霜过后自生光', '美玉原是顽石变', '千雕万琢始无双', '经历过的磨砺，都会把你打磨得更好。', '把困难当成练习', '被困难吓退'],
+  ['乔迁之喜签', '上上签', '乔迁之喜到新家', '窗明几净映朝霞', '新邻旧友常来往', '日子红火人人夸', '会有搬家、换环境或布置新家之类的好事。', '把住处收拾温馨', '将就着住'],
+  ['安居乐业签', '上上签', '安居乐业家安稳', '做事顺心人不烦', '四季三餐都有味', '平常日子不平常', '安定下来，日子会越过越有味。', '把家布置得舒服一点', '频繁折腾'],
+  ['一路顺风签', '上签', '一路顺风万里行', '山高水长有归程', '出门在外要保重', '平安二字值千金', '出行顺利，无论走多远都能平安归来。', '出发前检查行李', '疲劳赶路'],
+  ['说走就走签', '上签', '说走就走去看海', '海风吹散心中霾', '世界很大也很美', '走出去后心自开', '想去的地方，今年就去一次。', '安排一次短途旅行', '总说“以后再说”'],
+  ['海阔天空签', '上签', '海阔天空心自宽', '烦恼不过是波澜', '退让一步天地阔', '心宽何处不安然', '心宽了，路就宽了，少计较一点。', '退一步、少计较', '计较小事'],
+  ['心平气和签', '上签', '心平气和百事安', '不与小事常纠缠', '烦心事来一笑过', '心头无事天地宽', '少生气，多顺气，身体和运气都会更好。', '深呼吸、慢半拍', '急着发火'],
+  ['随遇而安签', '上签', '随遇而安处处家', '粗茶淡饭有芳华', '不挑不拣不攀比', '到哪里都开出花', '在哪种环境都能过得好，适应力是你的福气。', '接受当下的环境', '抱怨环境'],
+  ['静待花开签', '上签', '静待花开岁月香', '不急不躁不慌张', '根扎得深叶才茂', '春来开得满园芳', '沉住气，先把根扎好，花自然会开。', '打好基础、不着急', '急于求成']
+);
+
+
+/* ================= 二维码（字节模式，版本 1-6，纯前端生成，无外部依赖） ================= */
+const QR = (() => {
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  (function(){
+    let x = 1;
+    for (let i = 0; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  })();
+  const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+  function rsGen(n){
+    let g = [1];
+    for (let i = 0; i < n; i++){
+      const ng = new Array(g.length + 1).fill(0);
+      for (let j = 0; j < g.length; j++){ ng[j] ^= g[j]; ng[j + 1] ^= mul(g[j], EXP[i]); }
+      g = ng;
+    }
+    return g;
+  }
+  function rsEncode(data, n){
+    const gen = rsGen(n), res = data.concat(new Array(n).fill(0));
+    for (let i = 0; i < data.length; i++){
+      const c = res[i];
+      if (c) for (let j = 1; j <= n; j++) res[i + j] ^= mul(gen[j], c);
+    }
+    return res.slice(data.length);
+  }
+  // 每个版本/纠错等级：若干 [块数, 每块总码字, 每块数据码字]
+  const TBL = {
+    1: { L: [[1, 26, 19]], M: [[1, 26, 16]], Q: [[1, 26, 13]], H: [[1, 26, 9]] },
+    2: { L: [[1, 44, 34]], M: [[1, 44, 28]], Q: [[1, 44, 22]], H: [[1, 44, 16]] },
+    3: { L: [[1, 70, 55]], M: [[1, 70, 44]], Q: [[2, 35, 17]], H: [[2, 35, 13]] },
+    4: { L: [[1, 100, 80]], M: [[2, 50, 32]], Q: [[2, 50, 24]], H: [[4, 25, 9]] },
+    5: { L: [[1, 134, 108]], M: [[2, 67, 43]], Q: [[2, 33, 15], [2, 34, 16]], H: [[2, 33, 11], [2, 34, 12]] },
+    6: { L: [[2, 86, 68]], M: [[4, 43, 27]], Q: [[4, 43, 19]], H: [[4, 43, 15]] }
+  };
+  const ALIGN = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]]; // 下标 = 版本号
+  const MASKS = [
+    (i, j) => (i + j) % 2 === 0, (i, j) => i % 2 === 0, (i, j) => j % 3 === 0, (i, j) => (i + j) % 3 === 0,
+    (i, j) => ((i >> 1) + (j / 3 | 0)) % 2 === 0, (i, j) => ((i * j) % 2 + (i * j) % 3) === 0,
+    (i, j) => (((i * j) % 2 + (i * j) % 3) % 2) === 0, (i, j) => (((i + j) % 2 + (i * j) % 3) % 2) === 0
+  ];
+
+  function encode(text, level){
+    level = level || 'M';
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let v = 0, dataCW = 0;
+    for (let i = 1; i <= 6; i++){
+      const d = TBL[i][level].reduce((s, b) => s + b[0] * b[2], 0);
+      if (4 + 8 + bytes.length * 8 <= d * 8){ v = i; dataCW = d; break; }
+    }
+    if (!v) return null;
+    const size = v * 4 + 17;
+    const M = Array.from({ length: size }, () => new Uint8Array(size));
+    const F = Array.from({ length: size }, () => new Uint8Array(size));
+    function finder(r, c){
+      for (let i = -1; i <= 7; i++) for (let j = -1; j <= 7; j++){
+        const ri = r + i, ci = c + j;
+        if (ri < 0 || ci < 0 || ri >= size || ci >= size) continue;
+        F[ri][ci] = 1;
+        M[ri][ci] = (i >= 0 && i <= 6 && j >= 0 && j <= 6 && (i === 0 || i === 6 || j === 0 || j === 6 || (i >= 2 && i <= 4 && j >= 2 && j <= 4))) ? 1 : 0;
+      }
+    }
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    const ap = ALIGN[v];
+    for (const r of ap) for (const c of ap){
+      if ((r === ap[0] && c === ap[0]) || (r === ap[0] && c === ap[ap.length - 1]) || (r === ap[ap.length - 1] && c === ap[0])) continue;
+      for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++){
+        M[r + i][c + j] = (Math.max(Math.abs(i), Math.abs(j)) !== 1) ? 1 : 0; F[r + i][c + j] = 1;
+      }
+    }
+    for (let i = 8; i < size - 8; i++){ M[6][i] = M[i][6] = (i % 2 === 0) ? 1 : 0; F[6][i] = F[i][6] = 1; }
+    M[size - 8][8] = 1; F[size - 8][8] = 1;
+    for (let i = 0; i <= 8; i++){ F[8][i] = 1; F[i][8] = 1; }
+    for (let i = 1; i <= 8; i++){ F[8][size - i] = 1; F[size - i][8] = 1; }
+    // 数据码字
+    const bits = [];
+    const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    push(4, 4); push(bytes.length, 8); bytes.forEach(b => push(b, 8));
+    const cap = dataCW * 8;
+    push(0, Math.min(4, cap - bits.length));
+    while (bits.length % 8) bits.push(0);
+    const pads = [0xec, 0x11]; let pi = 0;
+    while (bits.length < cap) push(pads[pi++ % 2], 8);
+    const cw = [];
+    for (let i = 0; i < bits.length; i += 8){ let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b); }
+    const blocks = []; let off = 0;
+    for (const [cnt, total, dc] of TBL[v][level]) for (let k = 0; k < cnt; k++){ const d = cw.slice(off, off + dc); off += dc; blocks.push({ d, ec: rsEncode(d, total - dc) }); }
+    const out = [], maxD = Math.max.apply(null, blocks.map(b => b.d.length)), ecLen = blocks[0].ec.length;
+    for (let i = 0; i < maxD; i++) for (const b of blocks) if (i < b.d.length) out.push(b.d[i]);
+    for (let i = 0; i < ecLen; i++) for (const b of blocks) out.push(b.ec[i]);
+    // 放置数据位（之字形）
+    const total = out.length * 8; let bi = 0, col = size - 1, up = true;
+    while (col > 0){
+      if (col === 6) col--;
+      for (let i = 0; i < size; i++){
+        const r = up ? size - 1 - i : i;
+        for (let j = 0; j < 2; j++){
+          const cc = col - j;
+          if (!F[r][cc]){ M[r][cc] = bi < total ? ((out[bi >> 3] >> (7 - (bi & 7))) & 1) : 0; bi++; }
+        }
+      }
+      up = !up; col -= 2;
+    }
+    function applyMask(m){ for (let i = 0; i < size; i++) for (let j = 0; j < size; j++) if (!F[i][j] && MASKS[m](i, j)) M[i][j] ^= 1; }
+    function penalty(){
+      let s = 0;
+      for (let i = 0; i < size; i++){
+        let rc = 0, cc = 0, rv = -1, cv = -1;
+        for (let j = 0; j < size; j++){
+          if (M[i][j] === rv) rc++; else { if (rc >= 5) s += 3 + rc - 5; rc = 1; rv = M[i][j]; }
+          if (M[j][i] === cv) cc++; else { if (cc >= 5) s += 3 + cc - 5; cc = 1; cv = M[j][i]; }
+        }
+        if (rc >= 5) s += 3 + rc - 5;
+        if (cc >= 5) s += 3 + cc - 5;
+      }
+      for (let i = 0; i < size - 1; i++) for (let j = 0; j < size - 1; j++){
+        const v0 = M[i][j];
+        if (M[i][j + 1] === v0 && M[i + 1][j] === v0 && M[i + 1][j + 1] === v0) s += 3;
+      }
+      const P = [1, 0, 1, 1, 1, 0, 1];
+      for (let i = 0; i < size; i++) for (let j = 0; j + 10 < size; j++){
+        let h1 = true, h2 = true, v1 = true, v2 = true;
+        for (let k = 0; k < 4; k++){
+          if (M[i][j + k] !== 0) h1 = false; if (M[i][j + 7 + k] !== 0) h2 = false;
+          if (M[j + k][i] !== 0) v1 = false; if (M[j + 7 + k][i] !== 0) v2 = false;
+        }
+        for (let k = 0; k < 7; k++){
+          if (M[i][j + 4 + k] !== P[k]) { h1 = false; h2 = false; }
+          if (M[j + 4 + k][i] !== P[k]) { v1 = false; v2 = false; }
+        }
+        if (h1 || h2) s += 40;
+        if (v1 || v2) s += 40;
+      }
+      let dark = 0;
+      for (let i = 0; i < size; i++) for (let j = 0; j < size; j++) dark += M[i][j];
+      s += Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5) * 10;
+      return s;
+    }
+    let best = 0, bestScore = Infinity;
+    for (let m = 0; m < 8; m++){ applyMask(m); const sc = penalty(); if (sc < bestScore){ bestScore = sc; best = m; } applyMask(m); }
+    applyMask(best);
+    // 格式信息
+    const ecBits = { L: 1, M: 0, Q: 3, H: 2 }[level];
+    const fd = (ecBits << 3) | best;
+    let rem = fd << 10;
+    for (let i = 14; i >= 10; i--) if (rem & (1 << i)) rem ^= 0x537 << (i - 10);
+    const fb = ((fd << 10) | rem) ^ 0x5412;
+    for (let i = 0; i < 15; i++){
+      const mod = ((fb >> i) & 1) === 1 ? 1 : 0;
+      if (i < 6) M[i][8] = mod; else if (i < 8) M[i + 1][8] = mod; else M[size - 15 + i][8] = mod;
+      if (i < 8) M[8][size - i - 1] = mod; else if (i < 9) M[8][15 - i] = mod; else M[8][15 - i - 1] = mod;
+    }
+    M[size - 8][8] = 1;
+    return { size, M, version: v, mask: best };
+  };
+  function draw(g, text, x, y, size, dark){
+    const q = encode(text, 'M');
+    if (!q) return false;
+    const m = size / (q.size + 8), o = 4 * m;
+    g.fillStyle = '#ffffff'; rr(g, x, y, size, size, size * 0.06); g.fill();
+    g.fillStyle = dark || '#111111';
+    for (let i = 0; i < q.size; i++) for (let j = 0; j < q.size; j++){
+      if (q.M[i][j]) g.fillRect(Math.round(x + o + j * m), Math.round(y + o + i * m), Math.ceil(m), Math.ceil(m));
+    }
+    return true;
+  }
+  return { encode, draw };
+})();
+
+/* ================= 羊年签 ================= */
+/* ================= 羊年签 ================= */
+const STICK_COLORS = [['暖金', '#e9b949'], ['朱红', '#c8102e'], ['奶白', '#fff6e3'], ['夜空蓝', '#1d2a5c']];
+function cnNum(n){
+  const d = '零一二三四五六七八九';
+  if (n <= 10) return ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'][n];
+  if (n < 20) return '十' + d[n % 10];
+  if (n < 100) return d[Math.floor(n / 10)] + '十' + (n % 10 ? d[n % 10] : '');
+  const r = n % 100;
+  return d[Math.floor(n / 100)] + '百' + (r === 0 ? '' : (r < 10 ? '零' + d[r] : cnNum(r)));
+}
+function buildStick(a, i){
+  return { no: cnNum(i + 1), name: a[0], grade: a[1], verse: a.slice(2, 6), read: a[6],
+    colorName: STICK_COLORS[i % 4][0], color: STICK_COLORS[i % 4][1], num: String((i * 7) % 99 + 1), yi: a[7], ji: a[8] };
+}
+const STICKS = STICKS_RAW.map(buildStick);
+const Sign = (() => {
+  const tube = $('#tube'), btn = $('#btnDraw'), box = $('#signResult');
+  let busy = false, current = null, stickList = STICKS;
+  async function loadServer(){
+    try {
+      const r = await fetch('api/sticks', { cache: 'no-store' });
+      const j = await r.json();
+      if (j && j.ok && Array.isArray(j.sticks) && j.sticks.length){ stickList = j.sticks.map(buildStick); return true; }
+    } catch (e) {}
+    return false;
+  }
+  function span(cls, txt){ const s = document.createElement('span'); s.className = cls; s.textContent = txt; return s; }
+  function reveal(s){
+    current = s;
+    box.innerHTML = '';
+    const card = document.createElement('div'); card.className = 'sign-card';
+    const top = document.createElement('div'); top.className = 'sign-top';
+    top.appendChild(span('', '羊光2027 · 羊年签')); top.appendChild(span('', '第' + s.no + '签'));
+    card.appendChild(top);
+    card.appendChild(span('sign-name', s.name));
+    const grade = span('sign-grade', s.grade); card.appendChild(grade);
+    const verse = document.createElement('p'); verse.className = 'sign-verse'; verse.textContent = s.verse.join('，') + '。';
+    card.appendChild(verse);
+    const read = document.createElement('p'); read.className = 'sign-read'; read.textContent = '解签：' + s.read;
+    card.appendChild(read);
+    const luck = document.createElement('div'); luck.className = 'sign-luck';
+    const items = [['幸运色', s.colorName, s.color], ['幸运数字', s.num, null], ['宜', s.yi, null], ['忌', s.ji, null]];
+    items.forEach(it => {
+      const d = document.createElement('div'); d.className = 'luck';
+      const label = document.createElement('small'); label.textContent = it[0]; d.appendChild(label);
+      if (it[2]){ const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = it[2]; d.appendChild(sw); }
+      d.appendChild(document.createTextNode(it[1]));
+      luck.appendChild(d);
+    });
+    card.appendChild(luck);
+    const row = document.createElement('div'); row.className = 'row';
+    row.style.marginTop = '16px';
+    const save = document.createElement('button'); save.type = 'button'; save.className = 'btn red sm'; save.textContent = '保存签文图片';
+    save.addEventListener('click', () => showImage(signPoster(s), '羊光2027-羊年签.png'));
+    const again = document.createElement('button'); again.type = 'button'; again.className = 'btn ghost sm'; again.textContent = '再抽一签';
+    again.addEventListener('click', draw);
+    row.appendChild(save); row.appendChild(again); card.appendChild(row);
+    box.appendChild(card);
+  }
+  function draw(){
+    if (busy) return;
+    busy = true; btn.disabled = true;
+    tube.classList.remove('shake');
+    const stick = tube.querySelector('.stick.jump');
+    stick.classList.remove('jump');
+    void tube.offsetWidth;
+    tube.classList.add('shake'); stick.classList.add('jump');
+    Sky.launch('shape', '福');
+    setTimeout(() => reveal(stickList[(Math.random() * stickList.length) | 0]), 1250);
+    setTimeout(() => { busy = false; btn.disabled = false; }, 1800);
+  }
+  btn.addEventListener('click', draw);
+  let lastShake = 0;
+  window.addEventListener('devicemotion', e => {
+    const a = e.accelerationIncludingGravity;
+    if (!a || busy) return;
+    const m = Math.sqrt((a.x || 0) ** 2 + (a.y || 0) ** 2 + (a.z || 0) ** 2);
+    if (m > 22 && Date.now() - lastShake > 2500){ lastShake = Date.now(); draw(); }
+  });
+  return { draw, reveal, current: () => current, loadServer, setSticks: raw => { stickList = raw.map(buildStick); }, count: () => stickList.length };
+})();
+
+function signPoster(s){
+  const W = 1080, H = 1440, c = makeCanvas(W, H), g = c.getContext('2d');
+  g.fillStyle = '#fff8ea'; g.fillRect(0, 0, W, H);
+  const rnd = mulberry32(3);
+  g.fillStyle = 'rgba(160,110,40,.07)';
+  for (let i = 0; i < 420; i++) g.fillRect(rnd() * W, rnd() * H, 2, 2);
+  g.strokeStyle = C.red; g.lineWidth = 6; rr(g, 50, 50, W - 100, H - 100, 24); g.stroke();
+  g.lineWidth = 2; rr(g, 66, 66, W - 132, H - 132, 16); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  drawHorn(g, W / 2, 140, 1.5, C.red, 4);
+  g.fillStyle = '#8a6a3a'; g.font = '500 28px ' + FONT_SANS; g.fillText('羊光2027 · 羊年签', W / 2, 215);
+  g.fillStyle = C.red; g.font = '900 40px ' + FONT_SERIF; g.fillText('第' + s.no + '签', W / 2, 290);
+  g.font = '900 ' + fitFont(g, s.name, 150, 880, FONT_SERIF, 900) + 'px ' + FONT_SERIF; g.fillText(s.name, W / 2, 420);
+  g.fillStyle = C.red; rr(g, W / 2 - 110, 520, 220, 62, 31); g.fill();
+  g.fillStyle = '#fff3d6'; g.font = '700 34px ' + FONT_SANS; g.fillText(s.grade, W / 2, 552);
+  g.fillStyle = '#4a2a12'; g.font = '600 60px ' + FONT_SERIF;
+  s.verse.forEach((ln, i) => g.fillText(ln, W / 2, 690 + i * 92));
+  g.fillStyle = '#5a3a1c'; g.font = '400 40px ' + FONT_SANS;
+  wrapText(g, s.read, 860).forEach((ln, i) => g.fillText(ln, W / 2, 1100 + i * 60));
+  const items = [['幸运色', s.colorName], ['幸运数字', s.num], ['宜', s.yi], ['忌', s.ji]];
+  items.forEach((it, i) => {
+    const x = 90 + i * 228, y = 1220;
+    g.fillStyle = 'rgba(200,16,46,.07)'; rr(g, x, y, 204, 120, 14); g.fill();
+    g.fillStyle = '#8a6a3a'; g.font = '500 24px ' + FONT_SANS; g.fillText(it[0], x + 102, y + 30);
+    g.fillStyle = '#3a2410'; g.font = '700 ' + fitFont(g, it[1], 30, 180, FONT_SANS, 700) + 'px ' + FONT_SANS; g.fillText(it[1], x + 102, y + 78);
+    if (i === 0){ g.fillStyle = s.color; g.beginPath(); g.arc(x + 102 - g.measureText(it[1]).width / 2 - 22, y + 78, 12, 0, 6.2832); g.fill(); g.strokeStyle = 'rgba(0,0,0,.2)'; g.lineWidth = 1; g.stroke(); }
+  });
+  g.fillStyle = '#8a6a3a'; g.font = '400 24px ' + FONT_SANS; g.fillText('羊年签仅供娱乐互动，不构成运势预测', W / 2, H - 108);
+  return c;
+}
+
+/* ================= 年度关键词 ================= */
+const PUNS = [
+  { k: '羊帆起航', p: '扬帆起航', s: '新的一年，乘风出发。' },
+  { k: '羊光万丈', p: '阳光万丈', s: '把光留给自己，也照亮别人。' },
+  { k: '喜气羊羊', p: '喜气洋洋', s: '好事会一件接一件地来。' },
+  { k: '羊眉吐气', p: '扬眉吐气', s: '憋了很久的那口气，终于可以松开。' },
+  { k: '三羊开泰', p: '三阳开泰', s: '坏运气到头，好运气开头。' },
+  { k: '暖羊羊', p: '暖洋洋', s: '先把自己照顾好。' },
+  { k: '羊羊得意', p: '洋洋得意', s: '大大方方地为自己骄傲。' },
+  { k: '未羊可期', p: '未来可期', s: '慢慢走，愿望会在路上发芽。' },
+  { k: '羊光大道', p: '阳关大道', s: '路会越走越宽。' },
+  { k: '羊光满面', p: '红光满面', s: '多笑一笑，好事会被吸引来。' },
+  { k: '名羊四海', p: '名扬四海', s: '你的努力会被更多人看见。' },
+  { k: '羊光正好', p: '阳光正好', s: '不急不躁，一切刚刚好。' }
+];
+function hashStr(str){
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function makeKeyword(a, b, c){
+  const words = [a, b, c].map(s => (s || '').trim()).filter(Boolean);
+  if (words.length < 3) return null;
+  const pun = PUNS[hashStr(words.join('|')) % PUNS.length];
+  const line1 = '把「' + words.join('」「') + '」装进行囊，', line2 = '2027，' + pun.k + '。' + pun.s;
+  return { k: pun.k, p: pun.p, words, line1, line2, sentence: line1 + line2 };
+}
+const Keyword = (() => {
+  const form = $('#kwForm'), box = $('#kwResult');
+  let result = null;
+  function show(){
+    const r = result; box.innerHTML = '';
+    const d = document.createElement('div'); d.className = 'kw-result';
+    const lab = document.createElement('div'); lab.className = 'kw-label'; lab.textContent = '你的 2027 年度关键词'; d.appendChild(lab);
+    const big = document.createElement('div'); big.className = 'kw-big'; big.textContent = r.k; d.appendChild(big);
+    const pun = document.createElement('div'); pun.className = 'kw-pun'; pun.textContent = '谐音「' + r.p + '」'; d.appendChild(pun);
+    const chips = document.createElement('div'); chips.className = 'kw-chips';
+    r.words.forEach(w => { const ch = document.createElement('span'); ch.className = 'kw-chip'; ch.textContent = w; chips.appendChild(ch); });
+    d.appendChild(chips);
+    const sen = document.createElement('p'); sen.className = 'kw-sentence'; sen.textContent = r.sentence; d.appendChild(sen);
+    const row = document.createElement('div'); row.className = 'row'; row.style.justifyContent = 'center';
+    const poster = document.createElement('button'); poster.type = 'button'; poster.className = 'btn red sm'; poster.textContent = '生成海报';
+    poster.addEventListener('click', () => showImage(keywordPoster(r), '羊光2027-年度关键词.png'));
+    const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'btn ghost sm'; copy.textContent = '复制关键词';
+    copy.addEventListener('click', () => copyText('我的2027年度关键词：' + r.k + '（' + r.words.join(' / ') + '）'));
+    row.appendChild(poster); row.appendChild(copy); d.appendChild(row);
+    box.appendChild(d);
+    Sky.launch('shape', '2027');
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const r = makeKeyword($('#kw1').value, $('#kw2').value, $('#kw3').value);
+    if (!r) return toast('请先写满 3 个词');
+    result = r; show();
+  });
+  return { make: (a, b, c) => { const r = makeKeyword(a, b, c); if (r){ result = r; show(); } return r; } };
+})();
+
+function keywordPoster(r){
+  const W = 1080, H = 1440, c = makeCanvas(W, H), g = c.getContext('2d');
+  nightBG(g, W, H, 11);
+  const rnd = mulberry32(21);
+  const cols = ['#ffd36b', '#ff6b6b', '#fff4d6', '#ffa24a', '#f9a8d4'];
+  [[130, 300], [950, 320], [110, 760], [970, 800], [170, 1100], [910, 1120]].forEach((p, i) => {
+    drawDots(g, p[0] + (rnd() - 0.5) * 60, p[1] + (rnd() - 0.5) * 60, 90 + rnd() * 60, cols[i % cols.length], rnd, 26);
+  });
+  g.strokeStyle = 'rgba(233,185,73,.7)'; g.lineWidth = 3; rr(g, 48, 48, W - 96, H - 96, 28); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = C.muted; g.font = '500 30px ' + FONT_SANS; g.fillText('我的 2027 年度关键词', W / 2, 190);
+  g.shadowColor = 'rgba(233,185,73,.6)'; g.shadowBlur = 40;
+  g.fillStyle = C.gold; g.font = '900 ' + fitFont(g, r.k, 210, 880, FONT_SERIF, 900) + 'px ' + FONT_SERIF; g.fillText(r.k, W / 2, 440);
+  noShadow(g);
+  g.fillStyle = C.goldSoft; g.font = '500 32px ' + FONT_SANS; g.fillText('谐音「' + r.p + '」', W / 2, 575);
+  g.font = '700 44px ' + FONT_SANS;
+  const widths = r.words.map(w => g.measureText(w).width + 72), gap = 24;
+  let x = W / 2 - (widths.reduce((a, b) => a + b, 0) + gap * 2) / 2;
+  r.words.forEach((w, i) => {
+    g.strokeStyle = 'rgba(255,246,227,.6)'; g.lineWidth = 2.5; rr(g, x, 660, widths[i], 80, 40); g.stroke();
+    g.fillStyle = C.cream; g.fillText(w, x + widths[i] / 2, 701);
+    x += widths[i] + gap;
+  });
+  g.fillStyle = C.ink; g.font = '400 42px ' + FONT_SANS;
+  let ly = 880;
+  [r.line1 || r.sentence, r.line2 || ''].filter(Boolean).forEach(ln => { wrapText(g, ln, 860).forEach(l => { g.fillText(l, W / 2, ly); ly += 64; }); });
+  g.fillStyle = C.muted; g.font = '400 28px ' + FONT_SANS; g.fillText(CONFIG.slogan, W / 2, H - 150);
+  g.fillStyle = C.gold; g.font = '900 36px ' + FONT_SERIF; g.fillText('羊光2027', W / 2, H - 100);
+  if (CONFIG.siteUrl) QR.draw(g, CONFIG.siteUrl, W - 60 - 170, H - 60 - 170, 170, '#111');
+  return c;
+}
+
+/* ================= 祝福卡 ================= */
+const CARD_STYLES = [
+  { name: '喜气羊羊', main: '喜气羊羊', sub: '愿你喜气羊羊，好事接二连三', copy: '喜气羊羊迎新年，愿你好事接二连三、笑口常开！' },
+  { name: '羊眉吐气', main: '羊眉吐气', sub: '愿你羊眉吐气，挺直腰杆向前', copy: '羊眉吐气展新颜，愿你新的一年挺直腰杆、一路向前！' },
+  { name: '未羊大吉', main: '未羊大吉', sub: '愿你未羊大吉，万事顺遂平安', copy: '未羊大吉！丁未羊年，愿你万事顺遂、四季平安。' },
+  { name: '羊光2027', main: '羊光2027', sub: '把2026照亮，向羊年出发', copy: '羊光2027，把2026照亮，向羊年出发。新年快乐！' }
+];
+function drawBlessing(g, idx, to, from, msgRaw){
+  const W = 1080, H = 1440, st = CARD_STYLES[idx];
+  const rnd = mulberry32(5 + idx);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (idx === 0){
+    const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#d8203f'); grd.addColorStop(1, '#7d081b');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    const rg = g.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, 720);
+    rg.addColorStop(0, 'rgba(255,210,120,.3)'); rg.addColorStop(1, 'rgba(255,210,120,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    drawLantern(g, 130, 150, 1); drawLantern(g, W - 130, 150, 1); drawLantern(g, 250, 120, 0.62); drawLantern(g, W - 250, 120, 0.62);
+    drawDots(g, 110, 330, 120, '#ffd36b', rnd, 30); drawDots(g, W - 110, 350, 120, '#fff4d6', rnd, 26);
+    drawDots(g, 120, 1000, 120, '#ffd36b', rnd, 26); drawDots(g, W - 120, 1020, 120, '#fff4d6', rnd, 26);
+    frame(g, 'rgba(243,210,122,.85)');
+  } else if (idx === 1){
+    nightBG(g, W, H, 3);
+    drawHorn(g, W / 2, H * 0.3, 15, 'rgba(233,185,73,.11)', 4, false);
+    drawDots(g, 150, 330, 120, '#ffd36b', rnd, 24); drawDots(g, W - 150, 350, 120, '#fff4d6', rnd, 22);
+    frame(g, 'rgba(233,185,73,.75)');
+  } else if (idx === 2){
+    g.fillStyle = '#fff8ea'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = C.red; g.lineWidth = 6; rr(g, 50, 50, W - 100, H - 100, 24); g.stroke();
+    g.lineWidth = 2; rr(g, 66, 66, W - 132, H - 132, 16); g.stroke();
+    cloud(g, 160, 170, 1); cloud(g, W - 160, 170, -1); cloud(g, 160, H - 170, 1); cloud(g, W - 160, H - 170, -1);
+  } else {
+    const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#0a1030'); grd.addColorStop(1, '#2a1b4e');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    stars(g, W, H, rnd, 150);
+    const cols = ['#ffd36b', '#ff6b6b', '#fff4d6', '#ffa24a', '#f9a8d4'];
+    [[130, 320], [950, 330], [60, 620], [1020, 640], [130, 1050], [950, 1060]].forEach((p, i) => {
+      drawDots(g, p[0] + (rnd() - 0.5) * 40, p[1] + (rnd() - 0.5) * 40, (p[1] === 620 || p[1] === 640 ? 60 : 110) + rnd() * 30, cols[i % cols.length], rnd, 26);
+    });
+    frame(g, 'rgba(233,185,73,.8)');
+  }
+  // 主文案
+  if (idx === 3){
+    const fs = fitFont(g, st.main, 180, 880, FONT_SERIF, 900);
+    g.font = '900 ' + fs + 'px ' + FONT_SERIF;
+    const w1 = g.measureText('羊光').width, w2 = g.measureText('2027').width, x0 = W / 2 - (w1 + w2) / 2;
+    g.textAlign = 'left'; g.fillStyle = C.cream; shadow(g); g.fillText('羊光', x0, H * 0.42); g.fillStyle = C.gold; g.fillText('2027', x0 + w1, H * 0.42); noShadow(g);
+    g.textAlign = 'center';
+  } else {
+    g.fillStyle = idx === 2 ? C.red : C.gold;
+    g.font = '900 ' + fitFont(g, st.main, 190, 880, FONT_SERIF, 900) + 'px ' + FONT_SERIF;
+    if (idx !== 2) shadow(g);
+    g.fillText(st.main, W / 2, H * 0.42);
+    if (idx !== 2) noShadow(g);
+  }
+
+  // 祝福语（可自定义，留空用默认）：自动缩字号，最多 3 行
+  const ink = idx === 2 ? '#5a1a12' : C.cream, soft = idx === 2 ? '#8a4a3a' : C.goldSoft;
+  const msg = String(msgRaw || '').replace(/\s+/g, ' ').trim() || st.sub;
+  const limit = H - 250; // 底部标语区上方的可用下界
+  let y = drawBlock(g, msg, 860, 44, 28, 3, H * 0.42 + 150, idx === 2 ? '#8a2a1a' : (idx === 0 ? '#fff3d6' : C.cream), 500, 1.45) + 70;
+  // 装饰羊：文字较短、空间够时才放
+  if (y + 150 <= limit - 110){
+    drawSheepShape(g, W / 2, y + 110, 44, idx % 2 ? -1 : 1, idx === 2 ? C.red : 'rgba(243,210,122,.45)');
+    y += 170;
+  }
+  // 品牌区
+  drawHorn(g, W / 2, 118, 1.3, idx === 2 ? C.red : C.gold, 4);
+  g.fillStyle = idx === 2 ? C.red : C.goldSoft; g.font = '900 40px ' + FONT_SERIF; g.fillText('羊光2027', W / 2, 196);
+  // 送给 / 落款：不限字数，按剩余空间自动缩排（最多各 3 行）
+  if (to){
+    const n = clamp(Math.floor((limit - y - 100) / 59), 1, 3);
+    y = drawBlock(g, '送给 ' + to, 860, 42, 22, n, y, ink, 600, 1.4) + 46;
+  }
+  const nf = clamp(Math.floor((limit - y) / 48), 1, 3);
+  drawBlock(g, from ? '—— ' + from : '—— 一只暖羊', 860, 34, 22, nf, y, soft, 400, 1.4);
+  g.fillStyle = idx === 2 ? '#8a6a3a' : C.muted; g.font = '400 26px ' + FONT_SANS; g.fillText(CONFIG.slogan, W / 2, H - 200);
+  g.font = '500 22px ' + FONT_SANS; g.fillText(CONFIG.siteNameEn, W / 2, H - 150);
+  if (CONFIG.siteUrl) QR.draw(g, CONFIG.siteUrl, W - 60 - 200, H - 60 - 200, 200, idx === 2 ? '#c8102e' : '#111');
+}
+// 居中排一段文字：先缩字号，再限制行数，超出部分以省略号结尾；返回最后一行的基线 y
+function drawBlock(g, text, maxW, size, minSize, maxLines, y, color, weight, lhF){
+  let fs = size, lines;
+  for (;;){
+    g.font = weight + ' ' + fs + 'px ' + FONT_SANS;
+    lines = wrapText(g, text, maxW);
+    if (lines.length <= maxLines || fs <= minSize) break;
+    fs -= 2;
+  }
+  if (lines.length > maxLines){
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/.$/, '') + '…';
+  }
+  g.fillStyle = color;
+  const lh = fs * lhF;
+  lines.forEach((ln, i) => g.fillText(ln, W0(g) / 2, y + i * lh));
+  return y + (lines.length - 1) * lh;
+}
+function W0(g){ return g.canvas.width; }
+const Card = (() => {
+  let style = 0;
+  const cv = $('#cardPreview'), g = cv.getContext('2d');
+  const to = () => $('#toName').value.trim(), from = () => $('#fromName').value.trim(), msg = () => $('#cardMsg').value.trim();
+  function text(){ return msg() || CARD_STYLES[style].sub; }
+  function draw(){
+    drawBlessing(g, style, to(), from(), msg());
+    $('#copyText').textContent = text() + (to() ? ' 送给 ' + to() : '') + (from() ? ' —— ' + from() : '') + (CONFIG.siteUrl ? ' ' + CONFIG.siteUrl : '');
+  }
+  $('#styleChips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    style = +b.dataset.style;
+    $$('.chip', $('#styleChips')).forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
+    draw();
+  });
+  ['#toName', '#fromName', '#cardMsg'].forEach(s => $(s).addEventListener('input', draw));
+  $('#btnSaveCard').addEventListener('click', () => {
+    const c = makeCanvas(1080, 1440);
+    drawBlessing(c.getContext('2d'), style, to(), from(), msg());
+    showImage(c, '羊光2027-祝福卡-' + CARD_STYLES[style].name + '.png');
+  });
+  $('#btnCopyCard').addEventListener('click', () => copyText($('#copyText').textContent));
+  draw();
+  return { draw, setStyle: i => { style = i; draw(); }, style: () => style, text };
+})();
+
+/* ================= 全球跨年 ================= */
+const World = (() => {
+  const CITIES = [
+    { name: '奥克兰', tz: 'Pacific/Auckland' }, { name: '悉尼', tz: 'Australia/Sydney' }, { name: '东京', tz: 'Asia/Tokyo' }, { name: '北京', tz: 'Asia/Shanghai' },
+    { name: '新加坡', tz: 'Asia/Singapore' }, { name: '曼谷', tz: 'Asia/Bangkok' }, { name: '迪拜', tz: 'Asia/Dubai' }, { name: '莫斯科', tz: 'Europe/Moscow' },
+    { name: '巴黎', tz: 'Europe/Paris' }, { name: '伦敦', tz: 'Europe/London' }, { name: '纽约', tz: 'America/New_York' }, { name: '洛杉矶', tz: 'America/Los_Angeles' }
+  ];
+  const WD = { Sun: '日', Mon: '一', Tue: '二', Wed: '三', Thu: '四', Fri: '五', Sat: '六' };
+  const fmts = {};
+  function fmt(tz){
+    if (!fmts[tz]) fmts[tz] = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', weekday: 'short' });
+    return fmts[tz];
+  }
+  function info(c, now){
+    const p = {};
+    for (const x of fmt(c.tz).formatToParts(now)) p[x.type] = x.value;
+    const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+    const offset = asUTC - Math.floor(now.getTime() / 1000) * 1000;
+    const target = Date.UTC(2027, 0, 1) - offset;
+    return { name: c.name, target, offset, remaining: target - now.getTime(), local: pad(+p.hour) + ':' + pad(+p.minute) + ':' + pad(+p.second), date: (+p.month) + '月' + (+p.day) + '日', weekday: '周' + (WD[p.weekday] || '') };
+  }
+  function dur(ms){
+    const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+    return d > 0 ? d + '天' + h + '时' : h > 0 ? h + '时' + pad(m) + '分' : m + '分' + pad(s % 60) + '秒';
+  }
+  const grid = $('#cityGrid');
+  function tick(now){
+    now = now || new Date();
+    const list = [];
+    for (const c of CITIES){ try { list.push(info(c, now)); } catch (e) {} }
+    list.sort((a, b) => a.remaining - b.remaining);
+    if (grid.children.length !== list.length){
+      grid.innerHTML = '';
+      for (const c of list){
+        const d = document.createElement('div'); d.className = 'city';
+        const n = document.createElement('div'); n.className = 'n';
+        n.appendChild(document.createElement('span')); n.appendChild(document.createElement('small'));
+        const t = document.createElement('div'); t.className = 't'; const s = document.createElement('div'); s.className = 's';
+        d.appendChild(n); d.appendChild(t); d.appendChild(s); grid.appendChild(d);
+      }
+    }
+    list.forEach((c, i) => {
+      const d = grid.children[i];
+      d.className = 'city' + (c.remaining <= 0 ? ' in' : '');
+      d.querySelector('.n span').textContent = c.name;
+      d.querySelector('.n small').textContent = c.date + ' ' + c.weekday;
+      d.querySelector('.t').textContent = c.local;
+      d.querySelector('.s').textContent = c.remaining <= 0 ? '已进入 2027 · ' + dur(-c.remaining) : '距当地零点还有 ' + dur(c.remaining);
+    });
+    const bj = t => new Date(t).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    $('#statIn').textContent = list.filter(c => c.remaining <= 0).length + ' / ' + list.length;
+    const next = list.filter(c => c.remaining > 0);
+    const first = next[0] || list[0];
+    $('#statFirst').textContent = first.name + ' ' + bj(first.target);
+    $('#statLast').textContent = list[list.length - 1].name + ' ' + bj(list[list.length - 1].target);
+    return list;
+  }
+  tick();
+  setInterval(tick, 1000);
+  return { tick, info };
+})();
+
+/* ================= 配色：白天红色系 / 夜晚暗色系（6:00-18:00 为白天，可在右上角手动切换） ================= */
+const Theme = (() => {
+  const MODES = ['auto', 'day', 'night'];
+  let pref = store.get('yl_theme', 'auto');
+  if (MODES.indexOf(pref) < 0) pref = 'auto';
+  const btn = $('#themeBtn'), meta = document.querySelector('meta[name="theme-color"]');
+  function autoTheme(){ const h = new Date().getHours(); return (h >= 6 && h < 18) ? 'day' : 'night'; }
+  function apply(){
+    const t = pref === 'auto' ? autoTheme() : pref;
+    document.documentElement.setAttribute('data-theme', t);
+    Sky.setTheme(t);
+    if (meta) meta.setAttribute('content', t === 'day' ? '#b3122b' : '#0b1a3a');
+    btn.textContent = pref === 'auto' ? '自动·' + (t === 'day' ? '白天' : '夜晚') : (pref === 'day' ? '白天红' : '夜晚蓝');
+    return t;
+  }
+  btn.addEventListener('click', () => { pref = MODES[(MODES.indexOf(pref) + 1) % MODES.length]; store.set('yl_theme', pref); apply(); });
+  setInterval(apply, 60000);
+  apply();
+  return { apply, mode: () => pref };
+})();
+
+/* ================= 刘德华解冻倒计时（网络梗）：2026 年大年初一 → 2027 年除夕 ================= */
+const Thaw = (() => {
+  const START = Date.UTC(2026, 1, 16, 16), END = Date.UTC(2027, 1, 4, 16);
+  function tick(now){
+    now = now || new Date();
+    const pct = clamp((now.getTime() - START) / (END - START) * 100, 0, 100), full = pct >= 100;
+    const left = Math.ceil((END - now.getTime()) / 86400000);
+    $('#thawPct').textContent = pct.toFixed(1) + '%';
+    $('#thawFill').style.width = pct.toFixed(2) + '%';
+    const state = full ? '已完全解冻 · 恭喜发财' : pct < 50 ? '冷冻保存中' : pct < 80 ? '开始慢慢解冻' : pct < 95 ? '解冻加速，年味渐浓' : '即将完全解冻';
+    $('#thawLine').textContent = full ? state + '，除夕已到，安心过年吧。' : state + '，距离 2027 年除夕（2月5日）还有 ' + left + ' 天。';
+    return pct;
+  }
+  tick();
+  setInterval(tick, 60000);
+  return { tick };
+})();
+
+/* ================= 访问统计 + 全站公告（仅多人模式） ================= */
+const Live = (() => {
+  function vid(){
+    let v = store.get('yl_vid', '');
+    if (!v){ v = Math.random().toString(16).slice(2) + Date.now().toString(16); store.set('yl_vid', v); }
+    return v;
+  }
+  async function ping(){
+    try {
+      const r = await fetch('api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ vid: vid() }) });
+      const j = await r.json();
+      if (j && j.ok) renderStats(j);
+    } catch (e) {}
+  }
+  function renderStats(s){
+    if (!s) return;
+    $('#visitN').textContent = s.visitors; $('#viewN').textContent = s.views;
+    $('#visitStat').hidden = false;
+  }
+  function notices(list){
+    const bar = $('#noticeBar');
+    if (!list || !list.length){ bar.hidden = true; bar.innerHTML = ''; return; }
+    bar.innerHTML = '';
+    for (const n of list){
+      const d = document.createElement('div');
+      d.appendChild(document.createElement('b')).textContent = '公告 ';
+      d.appendChild(document.createTextNode(n.text));
+      bar.appendChild(d);
+    }
+    bar.hidden = false;
+  }
+  return { ping, renderStats, notices };
+})();
+
+/* ================= 交互接线 ================= */
+$('#btnFw').addEventListener('click', () => Sky.enterMode());
+$('#btnFwMode').addEventListener('click', () => { Sky.enterMode(); setTimeout(() => Sky.fire(), 300); });
+$('#btnExitFw').addEventListener('click', () => Sky.exitMode());
+$('#btnSalvo').addEventListener('click', () => Sky.salvo());
+$$('[data-fw]').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.fw;
+  if (!document.body.classList.contains('fw-mode')) Sky.enterMode();
+  setTimeout(() => { if (v === 'random') Sky.fire(); else Sky.launch('shape', v); }, 80);
+}));
+$('#hero').addEventListener('click', e => {
+  if (e.target.closest('a,button,input,textarea,label')) return;
+  Sky.tap(e.clientX, e.clientY);
+});
+$('#sky').addEventListener('click', e => { if (document.body.classList.contains('fw-mode')) Sky.tap(e.clientX, e.clientY); });
+$('#dockFw').addEventListener('click', e => { e.preventDefault(); Sky.enterMode(); });
+$('#modalClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ if (!$('#modal').hidden) closeModal(); else Sky.exitMode(); }
+});
+
+// 调试/测试钩子（不影响功能）
+window.__yl = {
+  tick(d){ const ph = Countdown.tick(d); World.tick(d); return ph; },
+  Wall, Sign, Keyword, Card, Sky, QR, World, Countdown,
+  makeKeyword, keywordPoster, signPoster, wishCard, drawBlessing, CONFIG, sticks: STICKS, Theme, Thaw, Live
+};
+})();
+</script>
+</body>
+</html>

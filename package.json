@@ -1,0 +1,12 @@
+{
+  "name": "yanglight2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "羊光2027 跨年网站：静态版 + 多人羊愿墙服务端（零依赖）",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

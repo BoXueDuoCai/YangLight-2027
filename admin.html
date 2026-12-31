@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>羊光2027 · 管理后台</title>
+<style>
+:root{--red:#c8102e;--gold:#e9b949;--gold-soft:#f3d27a;--cream:#fff6e3;--ink:#f6efe0;--muted:#b8b3d3}
+*{box-sizing:border-box}
+body{margin:0;background:#070d22;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.6;padding:24px 16px 60px}
+h1{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;color:var(--cream);font-size:26px;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+.card{max-width:920px;margin:0 auto 16px;padding:18px;border-radius:18px;background:rgba(19,37,82,.74);border:1px solid rgba(233,185,73,.25)}
+h2{font-size:18px;margin:0 0 12px;color:var(--cream)}
+input,textarea,select{padding:9px 12px;border-radius:12px;border:1px solid rgba(233,185,73,.4);background:rgba(7,13,34,.6);color:var(--ink);font:inherit}
+textarea{width:100%;resize:vertical;min-height:64px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;align-items:center}
+.grid label{font-size:14px;color:var(--muted);text-align:right}
+button{padding:9px 16px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(180deg,#f3d27a,#e0a93a);color:#1b1206}
+button.ghost{background:transparent;color:var(--gold-soft);border:1px solid rgba(233,185,73,.55)}
+button.danger{background:linear-gradient(180deg,#d8203f,#a30d26);color:#fff3d6}
+button.sm{padding:5px 12px;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.tabs button{background:transparent;color:var(--gold-soft);border:1px solid rgba(233,185,73,.4)}
+.tabs button.on{background:linear-gradient(180deg,#f3d27a,#e0a93a);color:#1b1206}
+.item{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,246,227,.05);border:1px solid rgba(255,246,227,.12);margin-bottom:10px}
+.item .t{font-size:16px}
+.item .m{font-size:12px;color:var(--muted);margin-top:4px}
+.item .acts{display:flex;gap:8px;flex-shrink:0}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.err{color:#ff9a9a;font-size:14px;margin-top:8px;min-height:1.4em}
+.ok{color:#7fe0a8;font-size:14px;margin-top:8px;min-height:1.4em}
+.stats{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.stats b{color:var(--cream);font-size:20px;margin-right:4px}
+.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.switch .state{font-size:16px;color:var(--cream)}
+.verse input{width:100%}
+#btnStick{margin-left:122px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.grid label{text-align:left}.item{flex-direction:column}#btnStick{margin-left:0}}
+</style>
+</head>
+<body>
+<h1>羊光2027 · 管理后台</h1>
+<p class="sub">输入管理口令后，可以审核留言、切换审核开关、发布全站公告、管理羊年签。</p>
+
+<div class="card" id="login">
+  <div class="row">
+    <input type="password" id="token" placeholder="管理口令" autocomplete="off" style="flex:1;min-width:200px">
+    <button id="btnLogin" type="button">连接</button>
+  </div>
+  <div class="err" id="loginErr"></div>
+</div>
+
+<div id="panel" hidden>
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-tab="wishes" class="on">留言审核</button>
+      <button type="button" data-tab="settings">站点设置</button>
+      <button type="button" data-tab="notices">全站公告</button>
+      <button type="button" data-tab="sticks">羊年签</button>
+      <button type="button" id="btnReload" class="ghost" style="margin-left:auto">刷新</button>
+    </div>
+    <div class="err" id="err"></div><div class="ok" id="ok"></div>
+  </div>
+
+  <div class="card" id="tab-wishes">
+    <div class="row" style="margin-bottom:12px">
+      <button type="button" class="ghost sm wish-status" data-status="pending">待审核</button>
+      <button type="button" class="ghost sm wish-status" data-status="published">已发布</button>
+    </div>
+    <div id="wishList"></div>
+  </div>
+
+  <div class="card" id="tab-settings" hidden>
+    <h2>审核开关</h2>
+    <div class="switch">
+      <span class="state" id="approvalState">--</span>
+      <button type="button" id="btnApproval" class="ghost">切换</button>
+    </div>
+    <p class="sub" style="margin-top:10px">开启后，新留言（以及修改过的留言）先进入“待审核”，通过后才会显示在羊愿墙上；关闭后新留言直接上墙。</p>
+  </div>
+
+  <div class="card" id="tab-notices" hidden>
+    <h2>发布定时公告</h2>
+    <div class="grid" style="margin-bottom:12px">
+      <label for="nText">公告内容</label><input id="nText" maxlength="80" placeholder="最多 80 字，例如：今晚 23:59 一起来倒计时！">
+      <label for="nStart">开始时间</label><input id="nStart" type="datetime-local">
+      <label for="nEnd">结束时间</label><input id="nEnd" type="datetime-local">
+    </div>
+    <button type="button" id="btnNotice">添加公告</button>
+    <h2 style="margin-top:18px">已有公告</h2>
+    <div id="noticeList"></div>
+  </div>
+
+  <div class="card" id="tab-sticks" hidden>
+    <h2 id="stickFormTitle">添加羊年签</h2>
+    <div class="grid" style="margin-bottom:12px">
+      <label for="sName">签名</label><input id="sName" maxlength="8" placeholder="例如：羊光普照签">
+      <label for="sGrade">等级</label><select id="sGrade"><option>上上签</option><option>上签</option></select>
+      <label for="sV0">签诗</label><input id="sV0" class="verse" maxlength="12" placeholder="第一句">
+      <label></label><input id="sV1" class="verse" maxlength="12" placeholder="第二句">
+      <label></label><input id="sV2" class="verse" maxlength="12" placeholder="第三句">
+      <label></label><input id="sV3" class="verse" maxlength="12" placeholder="第四句">
+      <label for="sRead">解签</label><input id="sRead" maxlength="80" placeholder="一句话解签">
+      <label for="sYi">宜</label><input id="sYi" maxlength="20" placeholder="例如：早起看日出">
+      <label for="sJi">忌</label><input id="sJi" maxlength="20" placeholder="例如：熬夜">
+    </div>
+    <div class="row">
+      <button type="button" id="btnStick">添加</button>
+      <button type="button" id="btnStickCancel" class="ghost" hidden>取消编辑</button>
+    </div>
+    <h2 style="margin-top:18px">全部签（<span id="stickCount">0</span> 支）</h2>
+    <input id="stickSearch" placeholder="按签名或签诗搜索" style="width:100%;margin-bottom:12px">
+    <div id="stickList"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var token = sessionStorage.getItem('yl_admin_token') || '';
+  var wishStatus = 'pending', editingStick = null;
+  var $ = function (s){ return document.querySelector(s); };
+  var $$ = function (s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function api(p, method, body){
+    return fetch(p, { method: method || 'GET', cache: 'no-store', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r){ return r.json().then(function (j){ return { ok: r.ok && j.ok, j: j }; }); });
+  }
+  function msg(m){ $('#err').textContent = m || ''; }
+  function done(m){ $('#ok').textContent = m || ''; setTimeout(function () { if ($('#ok').textContent === m) $('#ok').textContent = ''; }, 3000); }
+  function when(ms){ return new Date(ms).toLocaleString('zh-CN', { hour12: false }); }
+  function ago(ts){
+    var m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return '刚刚';
+    if (m < 60) return m + ' 分钟前';
+    var h = Math.floor(m / 60);
+    return h < 24 ? h + ' 小时前' : Math.floor(h / 24) + ' 天前';
+  }
+  function fail(r){ msg(r.j && r.j.error || '操作失败'); if (r.j && r.j.error && r.j.error.indexOf('口令') >= 0) logout(); }
+  function logout(){ sessionStorage.removeItem('yl_admin_token'); token = ''; $('#panel').hidden = true; $('#login').hidden = false; $('#token').value = ''; }
+  function renderStats(s){
+    if (!s) return;
+    $('#stats').innerHTML = '<span><b>' + s.visitors + '</b>访客</span><span><b>' + s.views + '</b>浏览</span><span><b>' + s.wishes + '</b>已发布留言</span><span><b>' + s.pending + '</b>待审核</span><span><b>' + s.notices + '</b>公告（' + s.activeNotices + ' 条生效中）</span><span><b>' + s.sticks + '</b>支签</span>';
+  }
+  function item(text, meta, acts){
+    var el = document.createElement('div'); el.className = 'item';
+    var body = document.createElement('div');
+    var t = document.createElement('div'); t.className = 't'; t.textContent = text;
+    var m = document.createElement('div'); m.className = 'm'; m.textContent = meta;
+    body.appendChild(t); body.appendChild(m);
+    var bar = document.createElement('div'); bar.className = 'acts';
+    acts.forEach(function (b){ bar.appendChild(b); });
+    el.appendChild(body); el.appendChild(bar);
+    return el;
+  }
+  function btn(label, cls, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'sm ' + cls; b.textContent = label; b.addEventListener('click', fn); return b; }
+
+  /* ---- 留言 ---- */
+  function loadWishes(){
+    api('/api/admin/wishes?status=' + wishStatus).then(function (r){
+      if (!r.ok) return fail(r);
+      renderStats(r.j.stats);
+      var list = $('#wishList'); list.innerHTML = '';
+      if (!r.j.wishes.length){ list.innerHTML = '<div class="empty">这里暂时没有留言</div>'; return; }
+      r.j.wishes.forEach(function (w){
+        list.appendChild(item(w.text, (w.name || '匿名') + ' · ' + ago(w.createdAt) + ' · 已点亮 ' + w.likes, [
+          w.status === 'pending' ? btn('通过', '', function (){ api('/api/admin/wishes/' + w.id + '/approve', 'POST', {}).then(function (x){ x.ok ? loadWishes() : fail(x); }); }) : null,
+          btn('删除', 'danger', function (){ if (confirm('删除这条愿望？')) api('/api/admin/wishes/' + w.id, 'DELETE').then(function (x){ x.ok ? loadWishes() : fail(x); }); })
+        ].filter(Boolean)));
+      });
+    }).catch(function (){ msg('连不上服务器'); });
+  }
+  /* ---- 设置 ---- */
+  function loadSettings(){
+    api('/api/admin/settings').then(function (r){
+      if (!r.ok) return fail(r);
+      renderStats(r.j.stats);
+      $('#approvalState').textContent = r.j.approval ? '已开启：新留言先审核后展示' : '已关闭：新留言直接展示';
+      $('#btnApproval').textContent = r.j.approval ? '关闭审核' : '开启审核';
+    }).catch(function (){ msg('连不上服务器'); });
+  }
+  /* ---- 公告 ---- */
+  function loadNotices(){
+    api('/api/admin/notices').then(function (r){
+      if (!r.ok) return fail(r);
+      var list = $('#noticeList'); list.innerHTML = '';
+      if (!r.j.notices.length){ list.innerHTML = '<div class="empty">还没有公告</div>'; return; }
+      var now = Date.now();
+      r.j.notices.forEach(function (n){
+        var state = n.active ? '生效中' : (n.endAt < now ? '已结束' : '未开始');
+        list.appendChild(item(n.text, when(n.startAt) + ' 至 ' + when(n.endAt) + ' · ' + state, [
+          btn('删除', 'danger', function (){ if (confirm('删除这条公告？')) api('/api/admin/notices/' + n.id, 'DELETE').then(function (x){ x.ok ? loadNotices() : fail(x); }); })
+        ]));
+      });
+    }).catch(function (){ msg('连不上服务器'); });
+  }
+  /* ---- 羊年签 ---- */
+  var sticks = [];
+  function renderSticks(){
+    var q = $('#stickSearch').value.trim();
+    var list = $('#stickList'); list.innerHTML = '';
+    $('#stickCount').textContent = sticks.length;
+    var n = 0;
+    sticks.forEach(function (s, i){
+      if (q && s.name.indexOf(q) < 0 && s.verse.join('').indexOf(q) < 0) return;
+      n++;
+      list.appendChild(item('第' + (i + 1) + '签 · ' + s.name + ' · ' + s.grade, s.verse.join('，') + '。解签：' + s.read + ' 宜：' + s.yi + ' 忌：' + s.ji, [
+        btn('编辑', 'ghost', function () { editStick(s); }),
+        btn('删除', 'danger', function (){ if (confirm('删除「' + s.name + '」？')) api('/api/admin/sticks/' + s.id, 'DELETE').then(function (x){ x.ok ? loadSticks() : fail(x); }); })
+      ]));
+    });
+    if (!n) list.innerHTML = '<div class="empty">没有匹配的签</div>';
+  }
+  function loadSticks(){
+    api('/api/admin/sticks').then(function (r){
+      if (!r.ok) return fail(r);
+      sticks = r.j.sticks; renderSticks();
+    }).catch(function (){ msg('连不上服务器'); });
+  }
+  function stickForm(){
+    var v = [$('#sV0').value, $('#sV1').value, $('#sV2').value, $('#sV3').value].map(function (x){ return x.trim(); });
+    return { name: $('#sName').value.trim(), grade: $('#sGrade').value, verse: v, read: $('#sRead').value.trim(), yi: $('#sYi').value.trim(), ji: $('#sJi').value.trim() };
+  }
+  function editStick(s){
+    editingStick = s;
+    $('#sName').value = s.name; $('#sGrade').value = s.grade;
+    [$('#sV0'), $('#sV1'), $('#sV2'), $('#sV3')].forEach(function (el, i){ el.value = s.verse[i] || ''; });
+    $('#sRead').value = s.read; $('#sYi').value = s.yi; $('#sJi').value = s.ji;
+    $('#stickFormTitle').textContent = '编辑：' + s.name; $('#btnStick').textContent = '保存修改'; $('#btnStickCancel').hidden = false;
+    $('#tab-sticks').scrollIntoView({ block: 'start' });
+  }
+  function resetStickForm(){
+    editingStick = null;
+    ['sName', 'sV0', 'sV1', 'sV2', 'sV3', 'sRead', 'sYi', 'sJi'].forEach(function (id){ $('#' + id).value = ''; });
+    $('#stickFormTitle').textContent = '添加羊年签'; $('#btnStick').textContent = '添加'; $('#btnStickCancel').hidden = true;
+  }
+
+  var loaders = { wishes: loadWishes, settings: loadSettings, notices: loadNotices, sticks: loadSticks };
+  function loadAll(){ Object.keys(loaders).forEach(function (k){ loaders[k](); }); }
+
+  $('#btnLogin').addEventListener('click', function (){
+    token = $('#token').value.trim();
+    sessionStorage.setItem('yl_admin_token', token);
+    $('#panel').hidden = false; $('#login').hidden = true;
+    api('/api/admin/settings').then(function (r){ if (!r.ok){ $('#loginErr').textContent = (r.j && r.j.error) || '连接失败'; logout(); } else { $('#loginErr').textContent = ''; loadAll(); } });
+  });
+  $('#token').addEventListener('keydown', function (e){ if (e.key === 'Enter') $('#btnLogin').click(); });
+  $('#btnReload').addEventListener('click', loadAll);
+  $$('#tabs button[data-tab]').forEach(function (b){
+    b.addEventListener('click', function (){
+      $$('#tabs button[data-tab]').forEach(function (x){ x.classList.toggle('on', x === b); });
+      ['wishes', 'settings', 'notices', 'sticks'].forEach(function (k){ $('#tab-' + k).hidden = k !== b.dataset.tab; });
+      loaders[b.dataset.tab]();
+    });
+  });
+  $$('.wish-status').forEach(function (b){
+    b.addEventListener('click', function (){
+      wishStatus = b.dataset.status;
+      $$('.wish-status').forEach(function (x){ x.style.background = x === b ? 'rgba(233,185,73,.25)' : 'transparent'; });
+      loadWishes();
+    });
+  });
+  $('#btnApproval').addEventListener('click', function (){
+    api('/api/admin/settings', 'POST', { approval: $('#approvalState').textContent.indexOf('已关闭') === 0 }).then(function (r){ r.ok ? (done('已更新审核开关'), loadSettings(), loadWishes()) : fail(r); });
+  });
+  $('#btnNotice').addEventListener('click', function (){
+    var start = new Date($('#nStart').value).getTime(), end = new Date($('#nEnd').value).getTime();
+    api('/api/admin/notices', 'POST', { text: $('#nText').value, startAt: start, endAt: end }).then(function (r){
+      if (!r.ok) return fail(r);
+      $('#nText').value = ''; $('#nStart').value = ''; $('#nEnd').value = '';
+      done('公告已添加'); loadNotices();
+    });
+  });
+  $('#btnStick').addEventListener('click', function (){
+    var f = stickForm();
+    api(editingStick ? '/api/admin/sticks/' + editingStick.id : '/api/admin/sticks', editingStick ? 'PUT' : 'POST', f).then(function (r){
+      if (!r.ok) return fail(r);
+      done(editingStick ? '已保存修改' : '已添加「' + f.name + '」');
+      resetStickForm(); loadSticks();
+    });
+  });
+  $('#btnStickCancel').addEventListener('click', resetStickForm);
+  $('#stickSearch').addEventListener('input', renderSticks);
+  if (token){ $('#panel').hidden = false; $('#login').hidden = true; loadAll(); }
+})();
+</script>
+</body>
+</html>
