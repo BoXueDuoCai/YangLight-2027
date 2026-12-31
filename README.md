@@ -1,6 +1,7 @@
 # 羊光2027 · Yanglight 2027
 
 > **未来已来，喜气羊羊 · 把 2026 照亮，向羊年出发**
+> 
 > The future has arrived — light up 2026 and set sail for the Year of the Goat.
 
 **[中文](#中文)** ｜ **[English](#english)**
